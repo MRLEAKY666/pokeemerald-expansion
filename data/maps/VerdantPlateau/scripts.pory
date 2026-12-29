@@ -267,6 +267,7 @@ script VerdantPlateau_EventScript_TeamLeader{
 	applymovement(LOCALID_TEAMLEADER, Common_Movement_ExclamationMark)
 	playse(SE_PIN)
 	waitse
+	setflag(FLAG_PLATEAU_LEADER_EVENT)
 	switch(var(VAR_FACING)){
 		case DIR_NORTH: applymovement(LOCALID_TEAMLEADER, Common_Movement_FaceDown)
 		case DIR_SOUTH: applymovement(LOCALID_TEAMLEADER, Common_Movement_FaceUp)

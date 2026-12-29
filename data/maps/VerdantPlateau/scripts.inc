@@ -478,304 +478,304 @@ VerdantPlateau_EventScript_TeamLeader::
 # 269 "data//maps/VerdantPlateau/scripts.pory"
 	waitse
 # 270 "data//maps/VerdantPlateau/scripts.pory"
-	switch VAR_FACING
+	setflag FLAG_PLATEAU_LEADER_EVENT
 # 271 "data//maps/VerdantPlateau/scripts.pory"
-	case DIR_NORTH, VerdantPlateau_EventScript_TeamLeader_3
+	switch VAR_FACING
 # 272 "data//maps/VerdantPlateau/scripts.pory"
-	case DIR_SOUTH, VerdantPlateau_EventScript_TeamLeader_4
+	case DIR_NORTH, VerdantPlateau_EventScript_TeamLeader_3
 # 273 "data//maps/VerdantPlateau/scripts.pory"
-	case DIR_EAST, VerdantPlateau_EventScript_TeamLeader_5
+	case DIR_SOUTH, VerdantPlateau_EventScript_TeamLeader_4
 # 274 "data//maps/VerdantPlateau/scripts.pory"
+	case DIR_EAST, VerdantPlateau_EventScript_TeamLeader_5
+# 275 "data//maps/VerdantPlateau/scripts.pory"
 	case DIR_WEST, VerdantPlateau_EventScript_TeamLeader_6
 VerdantPlateau_EventScript_TeamLeader_1:
-# 276 "data//maps/VerdantPlateau/scripts.pory"
-	waitmovement
 # 277 "data//maps/VerdantPlateau/scripts.pory"
+	waitmovement
+# 278 "data//maps/VerdantPlateau/scripts.pory"
 	compare VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ARCHIE
 	goto_if_eq VerdantPlateau_EventScript_TeamLeader_8
-# 281 "data//maps/VerdantPlateau/scripts.pory"
+# 282 "data//maps/VerdantPlateau/scripts.pory"
 	msgbox VerdantPlateau_Text_Maxie, MSGBOX_DEFAULT
 VerdantPlateau_EventScript_TeamLeader_7:
-# 283 "data//maps/VerdantPlateau/scripts.pory"
-	closemessage
 # 284 "data//maps/VerdantPlateau/scripts.pory"
-	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceUp
+	closemessage
 # 285 "data//maps/VerdantPlateau/scripts.pory"
-	waitmovement LOCALID_TEAMLEADER
+	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceUp
 # 286 "data//maps/VerdantPlateau/scripts.pory"
-	delay 60
+	waitmovement LOCALID_TEAMLEADER
 # 287 "data//maps/VerdantPlateau/scripts.pory"
+	delay 60
+# 288 "data//maps/VerdantPlateau/scripts.pory"
 	compare VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ARCHIE
 	goto_if_eq VerdantPlateau_EventScript_TeamLeader_12
-# 293 "data//maps/VerdantPlateau/scripts.pory"
+# 294 "data//maps/VerdantPlateau/scripts.pory"
 	msgbox VerdantPlateau_Text_Maxie2, MSGBOX_DEFAULT
 VerdantPlateau_EventScript_TeamLeader_11:
-# 295 "data//maps/VerdantPlateau/scripts.pory"
-	closemessage
 # 296 "data//maps/VerdantPlateau/scripts.pory"
-	delay 60
+	closemessage
 # 297 "data//maps/VerdantPlateau/scripts.pory"
+	delay 60
+# 298 "data//maps/VerdantPlateau/scripts.pory"
 	compare VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ARCHIE
 	goto_if_eq VerdantPlateau_EventScript_TeamLeader_16
-# 304 "data//maps/VerdantPlateau/scripts.pory"
+# 305 "data//maps/VerdantPlateau/scripts.pory"
 	msgbox VerdantPlateau_Text_Maxie3, MSGBOX_DEFAULT
 VerdantPlateau_EventScript_TeamLeader_15:
-# 306 "data//maps/VerdantPlateau/scripts.pory"
-	closemessage
 # 307 "data//maps/VerdantPlateau/scripts.pory"
-	delay 30
+	closemessage
 # 308 "data//maps/VerdantPlateau/scripts.pory"
-	faceplayer
+	delay 30
 # 309 "data//maps/VerdantPlateau/scripts.pory"
-	waitmovement LOCALID_TEAMLEADER
+	faceplayer
 # 310 "data//maps/VerdantPlateau/scripts.pory"
+	waitmovement LOCALID_TEAMLEADER
+# 311 "data//maps/VerdantPlateau/scripts.pory"
 	compare VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ARCHIE
 	goto_if_eq VerdantPlateau_EventScript_TeamLeader_20
-# 314 "data//maps/VerdantPlateau/scripts.pory"
+# 315 "data//maps/VerdantPlateau/scripts.pory"
 	msgbox VerdantPlateau_Text_Maxie4, MSGBOX_DEFAULT
 VerdantPlateau_EventScript_TeamLeader_19:
-# 316 "data//maps/VerdantPlateau/scripts.pory"
+# 317 "data//maps/VerdantPlateau/scripts.pory"
 	closemessage
-# 318 "data//maps/VerdantPlateau/scripts.pory"
-	switch VAR_FACING
 # 319 "data//maps/VerdantPlateau/scripts.pory"
+	switch VAR_FACING
+# 320 "data//maps/VerdantPlateau/scripts.pory"
 	case DIR_WEST, VerdantPlateau_EventScript_TeamLeader_25
-# 327 "data//maps/VerdantPlateau/scripts.pory"
+# 328 "data//maps/VerdantPlateau/scripts.pory"
 	case DIR_NORTH, VerdantPlateau_EventScript_TeamLeader_26
-# 338 "data//maps/VerdantPlateau/scripts.pory"
+# 339 "data//maps/VerdantPlateau/scripts.pory"
 	case DIR_EAST, VerdantPlateau_EventScript_TeamLeader_27
 VerdantPlateau_EventScript_TeamLeader_23:
-# 347 "data//maps/VerdantPlateau/scripts.pory"
-	waitmovement LOCALID_TEAMLEADER
 # 348 "data//maps/VerdantPlateau/scripts.pory"
+	waitmovement LOCALID_TEAMLEADER
+# 349 "data//maps/VerdantPlateau/scripts.pory"
 	compare VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ARCHIE
 	goto_if_eq VerdantPlateau_EventScript_TeamLeader_29
-# 353 "data//maps/VerdantPlateau/scripts.pory"
+# 354 "data//maps/VerdantPlateau/scripts.pory"
 	msgbox VerdantPlateau_Text_Maxie5, MSGBOX_DEFAULT
 VerdantPlateau_EventScript_TeamLeader_28:
-# 355 "data//maps/VerdantPlateau/scripts.pory"
-	closemessage
 # 356 "data//maps/VerdantPlateau/scripts.pory"
-	switch VAR_FACING
+	closemessage
 # 357 "data//maps/VerdantPlateau/scripts.pory"
-	case DIR_NORTH, VerdantPlateau_EventScript_TeamLeader_34
+	switch VAR_FACING
 # 358 "data//maps/VerdantPlateau/scripts.pory"
-	case DIR_SOUTH, VerdantPlateau_EventScript_TeamLeader_35
+	case DIR_NORTH, VerdantPlateau_EventScript_TeamLeader_34
 # 359 "data//maps/VerdantPlateau/scripts.pory"
-	case DIR_EAST, VerdantPlateau_EventScript_TeamLeader_36
+	case DIR_SOUTH, VerdantPlateau_EventScript_TeamLeader_35
 # 360 "data//maps/VerdantPlateau/scripts.pory"
+	case DIR_EAST, VerdantPlateau_EventScript_TeamLeader_36
+# 361 "data//maps/VerdantPlateau/scripts.pory"
 	case DIR_WEST, VerdantPlateau_EventScript_TeamLeader_37
 VerdantPlateau_EventScript_TeamLeader_32:
-# 362 "data//maps/VerdantPlateau/scripts.pory"
-	waitmovement
 # 363 "data//maps/VerdantPlateau/scripts.pory"
+	waitmovement
+# 364 "data//maps/VerdantPlateau/scripts.pory"
 	compare VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ARCHIE
 	goto_if_eq VerdantPlateau_EventScript_TeamLeader_39
-# 367 "data//maps/VerdantPlateau/scripts.pory"
+# 368 "data//maps/VerdantPlateau/scripts.pory"
 	giveitem ITEM_SUN_STONE, 1
 VerdantPlateau_EventScript_TeamLeader_38:
-# 369 "data//maps/VerdantPlateau/scripts.pory"
-	goto_if_eq VAR_RESULT, 0, Common_EventScript_BagIsFull
 # 370 "data//maps/VerdantPlateau/scripts.pory"
+	goto_if_eq VAR_RESULT, 0, Common_EventScript_BagIsFull
+# 371 "data//maps/VerdantPlateau/scripts.pory"
 	compare VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ARCHIE
 	goto_if_eq VerdantPlateau_EventScript_TeamLeader_43
-# 374 "data//maps/VerdantPlateau/scripts.pory"
+# 375 "data//maps/VerdantPlateau/scripts.pory"
 	msgbox VerdantPlateau_Text_Maxie6, MSGBOX_DEFAULT
 VerdantPlateau_EventScript_TeamLeader_42:
-# 376 "data//maps/VerdantPlateau/scripts.pory"
-	closemessage
 # 377 "data//maps/VerdantPlateau/scripts.pory"
-	switch VAR_FACING
+	closemessage
 # 378 "data//maps/VerdantPlateau/scripts.pory"
-	case DIR_NORTH, VerdantPlateau_EventScript_TeamLeader_48
+	switch VAR_FACING
 # 379 "data//maps/VerdantPlateau/scripts.pory"
-	case DIR_SOUTH, VerdantPlateau_EventScript_TeamLeader_49
+	case DIR_NORTH, VerdantPlateau_EventScript_TeamLeader_48
 # 380 "data//maps/VerdantPlateau/scripts.pory"
-	case DIR_EAST, VerdantPlateau_EventScript_TeamLeader_50
+	case DIR_SOUTH, VerdantPlateau_EventScript_TeamLeader_49
 # 381 "data//maps/VerdantPlateau/scripts.pory"
+	case DIR_EAST, VerdantPlateau_EventScript_TeamLeader_50
+# 382 "data//maps/VerdantPlateau/scripts.pory"
 	case DIR_WEST, VerdantPlateau_EventScript_TeamLeader_51
 VerdantPlateau_EventScript_TeamLeader_46:
-# 383 "data//maps/VerdantPlateau/scripts.pory"
-	waitmovement LOCALID_TEAMLEADER
 # 384 "data//maps/VerdantPlateau/scripts.pory"
-	removeobject LOCALID_TEAMLEADER
+	waitmovement LOCALID_TEAMLEADER
 # 385 "data//maps/VerdantPlateau/scripts.pory"
+	removeobject LOCALID_TEAMLEADER
+# 386 "data//maps/VerdantPlateau/scripts.pory"
 	release
 	end
 
 VerdantPlateau_EventScript_TeamLeader_3:
-# 271 "data//maps/VerdantPlateau/scripts.pory"
+# 272 "data//maps/VerdantPlateau/scripts.pory"
 	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceDown
 	goto VerdantPlateau_EventScript_TeamLeader_1
 
 VerdantPlateau_EventScript_TeamLeader_4:
-# 272 "data//maps/VerdantPlateau/scripts.pory"
+# 273 "data//maps/VerdantPlateau/scripts.pory"
 	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceUp
 	goto VerdantPlateau_EventScript_TeamLeader_1
 
 VerdantPlateau_EventScript_TeamLeader_5:
-# 273 "data//maps/VerdantPlateau/scripts.pory"
+# 274 "data//maps/VerdantPlateau/scripts.pory"
 	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceLeft
 	goto VerdantPlateau_EventScript_TeamLeader_1
 
 VerdantPlateau_EventScript_TeamLeader_6:
-# 274 "data//maps/VerdantPlateau/scripts.pory"
+# 275 "data//maps/VerdantPlateau/scripts.pory"
 	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceRight
 	goto VerdantPlateau_EventScript_TeamLeader_1
 
 VerdantPlateau_EventScript_TeamLeader_8:
-# 278 "data//maps/VerdantPlateau/scripts.pory"
+# 279 "data//maps/VerdantPlateau/scripts.pory"
 	msgbox VerdantPlateau_EventScript_TeamLeader_Text_0, MSGBOX_DEFAULT
 	goto VerdantPlateau_EventScript_TeamLeader_7
 
 VerdantPlateau_EventScript_TeamLeader_12:
-# 288 "data//maps/VerdantPlateau/scripts.pory"
+# 289 "data//maps/VerdantPlateau/scripts.pory"
 	msgbox VerdantPlateau_EventScript_TeamLeader_Text_1, MSGBOX_DEFAULT
 	goto VerdantPlateau_EventScript_TeamLeader_11
 
 VerdantPlateau_EventScript_TeamLeader_16:
-# 298 "data//maps/VerdantPlateau/scripts.pory"
+# 299 "data//maps/VerdantPlateau/scripts.pory"
 	msgbox VerdantPlateau_EventScript_TeamLeader_Text_2, MSGBOX_DEFAULT
 	goto VerdantPlateau_EventScript_TeamLeader_15
 
 VerdantPlateau_EventScript_TeamLeader_20:
-# 311 "data//maps/VerdantPlateau/scripts.pory"
+# 312 "data//maps/VerdantPlateau/scripts.pory"
 	msgbox VerdantPlateau_EventScript_TeamLeader_Text_3, MSGBOX_DEFAULT
 	goto VerdantPlateau_EventScript_TeamLeader_19
 
 VerdantPlateau_EventScript_TeamLeader_25:
-# 320 "data//maps/VerdantPlateau/scripts.pory"
-	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceUp
 # 321 "data//maps/VerdantPlateau/scripts.pory"
-	waitmovement LOCALID_TEAMLEADER
+	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceUp
 # 322 "data//maps/VerdantPlateau/scripts.pory"
-	delay 60
-# 323 "data//maps/VerdantPlateau/scripts.pory"
-	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceLeft
-# 324 "data//maps/VerdantPlateau/scripts.pory"
 	waitmovement LOCALID_TEAMLEADER
-# 325 "data//maps/VerdantPlateau/scripts.pory"
+# 323 "data//maps/VerdantPlateau/scripts.pory"
 	delay 60
+# 324 "data//maps/VerdantPlateau/scripts.pory"
+	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceLeft
+# 325 "data//maps/VerdantPlateau/scripts.pory"
+	waitmovement LOCALID_TEAMLEADER
 # 326 "data//maps/VerdantPlateau/scripts.pory"
+	delay 60
+# 327 "data//maps/VerdantPlateau/scripts.pory"
 	applymovement LOCALID_TEAMLEADER, Common_Movement_WalkInPlaceRight
 	goto VerdantPlateau_EventScript_TeamLeader_23
 
 VerdantPlateau_EventScript_TeamLeader_26:
-# 328 "data//maps/VerdantPlateau/scripts.pory"
-	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceUp
 # 329 "data//maps/VerdantPlateau/scripts.pory"
-	waitmovement LOCALID_TEAMLEADER
+	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceUp
 # 330 "data//maps/VerdantPlateau/scripts.pory"
-	delay 60
+	waitmovement LOCALID_TEAMLEADER
 # 331 "data//maps/VerdantPlateau/scripts.pory"
-	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceLeft
+	delay 60
 # 332 "data//maps/VerdantPlateau/scripts.pory"
-	waitmovement LOCALID_TEAMLEADER
+	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceLeft
 # 333 "data//maps/VerdantPlateau/scripts.pory"
-	delay 60
-# 334 "data//maps/VerdantPlateau/scripts.pory"
-	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceRight
-# 335 "data//maps/VerdantPlateau/scripts.pory"
 	waitmovement LOCALID_TEAMLEADER
-# 336 "data//maps/VerdantPlateau/scripts.pory"
+# 334 "data//maps/VerdantPlateau/scripts.pory"
 	delay 60
+# 335 "data//maps/VerdantPlateau/scripts.pory"
+	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceRight
+# 336 "data//maps/VerdantPlateau/scripts.pory"
+	waitmovement LOCALID_TEAMLEADER
 # 337 "data//maps/VerdantPlateau/scripts.pory"
+	delay 60
+# 338 "data//maps/VerdantPlateau/scripts.pory"
 	applymovement LOCALID_TEAMLEADER, Common_Movement_WalkInPlaceDown
 	goto VerdantPlateau_EventScript_TeamLeader_23
 
 VerdantPlateau_EventScript_TeamLeader_27:
-# 339 "data//maps/VerdantPlateau/scripts.pory"
-	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceUp
 # 340 "data//maps/VerdantPlateau/scripts.pory"
-	waitmovement LOCALID_TEAMLEADER
+	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceUp
 # 341 "data//maps/VerdantPlateau/scripts.pory"
-	delay 60
-# 342 "data//maps/VerdantPlateau/scripts.pory"
-	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceRight
-# 343 "data//maps/VerdantPlateau/scripts.pory"
 	waitmovement LOCALID_TEAMLEADER
-# 344 "data//maps/VerdantPlateau/scripts.pory"
+# 342 "data//maps/VerdantPlateau/scripts.pory"
 	delay 60
+# 343 "data//maps/VerdantPlateau/scripts.pory"
+	applymovement LOCALID_TEAMLEADER, Common_Movement_FaceRight
+# 344 "data//maps/VerdantPlateau/scripts.pory"
+	waitmovement LOCALID_TEAMLEADER
 # 345 "data//maps/VerdantPlateau/scripts.pory"
+	delay 60
+# 346 "data//maps/VerdantPlateau/scripts.pory"
 	applymovement LOCALID_TEAMLEADER, Common_Movement_WalkInPlaceLeft
 	goto VerdantPlateau_EventScript_TeamLeader_23
 
 VerdantPlateau_EventScript_TeamLeader_29:
-# 349 "data//maps/VerdantPlateau/scripts.pory"
+# 350 "data//maps/VerdantPlateau/scripts.pory"
 	msgbox VerdantPlateau_EventScript_TeamLeader_Text_4, MSGBOX_DEFAULT
 	goto VerdantPlateau_EventScript_TeamLeader_28
 
 VerdantPlateau_EventScript_TeamLeader_34:
-# 357 "data//maps/VerdantPlateau/scripts.pory"
+# 358 "data//maps/VerdantPlateau/scripts.pory"
 	applymovement LOCALID_TEAMLEADER, Common_Movement_WalkInPlaceDown
 	goto VerdantPlateau_EventScript_TeamLeader_32
 
 VerdantPlateau_EventScript_TeamLeader_35:
-# 358 "data//maps/VerdantPlateau/scripts.pory"
+# 359 "data//maps/VerdantPlateau/scripts.pory"
 	applymovement LOCALID_TEAMLEADER, Common_Movement_WalkInPlaceUp
 	goto VerdantPlateau_EventScript_TeamLeader_32
 
 VerdantPlateau_EventScript_TeamLeader_36:
-# 359 "data//maps/VerdantPlateau/scripts.pory"
+# 360 "data//maps/VerdantPlateau/scripts.pory"
 	applymovement LOCALID_TEAMLEADER, Common_Movement_WalkInPlaceLeft
 	goto VerdantPlateau_EventScript_TeamLeader_32
 
 VerdantPlateau_EventScript_TeamLeader_37:
-# 360 "data//maps/VerdantPlateau/scripts.pory"
+# 361 "data//maps/VerdantPlateau/scripts.pory"
 	applymovement LOCALID_TEAMLEADER, Common_Movement_WalkInPlaceRight
 	goto VerdantPlateau_EventScript_TeamLeader_32
 
 VerdantPlateau_EventScript_TeamLeader_39:
-# 364 "data//maps/VerdantPlateau/scripts.pory"
+# 365 "data//maps/VerdantPlateau/scripts.pory"
 	giveitem ITEM_MOON_STONE, 1
 	goto VerdantPlateau_EventScript_TeamLeader_38
 
 VerdantPlateau_EventScript_TeamLeader_43:
-# 371 "data//maps/VerdantPlateau/scripts.pory"
+# 372 "data//maps/VerdantPlateau/scripts.pory"
 	msgbox VerdantPlateau_EventScript_TeamLeader_Text_5, MSGBOX_DEFAULT
 	goto VerdantPlateau_EventScript_TeamLeader_42
 
 VerdantPlateau_EventScript_TeamLeader_48:
-# 378 "data//maps/VerdantPlateau/scripts.pory"
-	applymovement LOCALID_TEAMLEADER, VerdantPlateau_Movement_LeaderLeavesNorth
-	goto VerdantPlateau_EventScript_TeamLeader_46
-
-VerdantPlateau_EventScript_TeamLeader_49:
 # 379 "data//maps/VerdantPlateau/scripts.pory"
 	applymovement LOCALID_TEAMLEADER, VerdantPlateau_Movement_LeaderLeavesNorth
 	goto VerdantPlateau_EventScript_TeamLeader_46
 
-VerdantPlateau_EventScript_TeamLeader_50:
+VerdantPlateau_EventScript_TeamLeader_49:
 # 380 "data//maps/VerdantPlateau/scripts.pory"
-	applymovement LOCALID_TEAMLEADER, VerdantPlateau_Movement_LeaderLeavesNormal
+	applymovement LOCALID_TEAMLEADER, VerdantPlateau_Movement_LeaderLeavesNorth
 	goto VerdantPlateau_EventScript_TeamLeader_46
 
-VerdantPlateau_EventScript_TeamLeader_51:
+VerdantPlateau_EventScript_TeamLeader_50:
 # 381 "data//maps/VerdantPlateau/scripts.pory"
 	applymovement LOCALID_TEAMLEADER, VerdantPlateau_Movement_LeaderLeavesNormal
 	goto VerdantPlateau_EventScript_TeamLeader_46
 
+VerdantPlateau_EventScript_TeamLeader_51:
+# 382 "data//maps/VerdantPlateau/scripts.pory"
+	applymovement LOCALID_TEAMLEADER, VerdantPlateau_Movement_LeaderLeavesNormal
+	goto VerdantPlateau_EventScript_TeamLeader_46
 
-# 389 "data//maps/VerdantPlateau/scripts.pory"
 
 # 390 "data//maps/VerdantPlateau/scripts.pory"
 
 # 391 "data//maps/VerdantPlateau/scripts.pory"
-VerdantPlateau_Movement_LeaderLeavesNormal:
+
 # 392 "data//maps/VerdantPlateau/scripts.pory"
-	walk_down
+VerdantPlateau_Movement_LeaderLeavesNormal:
 # 393 "data//maps/VerdantPlateau/scripts.pory"
 	walk_down
 # 394 "data//maps/VerdantPlateau/scripts.pory"
 	walk_down
 # 395 "data//maps/VerdantPlateau/scripts.pory"
-	walk_left
+	walk_down
 # 396 "data//maps/VerdantPlateau/scripts.pory"
 	walk_left
 # 397 "data//maps/VerdantPlateau/scripts.pory"
 	walk_left
 # 398 "data//maps/VerdantPlateau/scripts.pory"
-	walk_down
+	walk_left
 # 399 "data//maps/VerdantPlateau/scripts.pory"
 	walk_down
 # 400 "data//maps/VerdantPlateau/scripts.pory"
@@ -791,21 +791,21 @@ VerdantPlateau_Movement_LeaderLeavesNormal:
 # 405 "data//maps/VerdantPlateau/scripts.pory"
 	walk_down
 # 406 "data//maps/VerdantPlateau/scripts.pory"
-	delay_8
+	walk_down
 # 407 "data//maps/VerdantPlateau/scripts.pory"
-	step_end
+	delay_8
 # 408 "data//maps/VerdantPlateau/scripts.pory"
-
+	step_end
 # 409 "data//maps/VerdantPlateau/scripts.pory"
-VerdantPlateau_Movement_LeaderLeavesNorth:
+
 # 410 "data//maps/VerdantPlateau/scripts.pory"
-	walk_left
+VerdantPlateau_Movement_LeaderLeavesNorth:
 # 411 "data//maps/VerdantPlateau/scripts.pory"
 	walk_left
 # 412 "data//maps/VerdantPlateau/scripts.pory"
 	walk_left
 # 413 "data//maps/VerdantPlateau/scripts.pory"
-	walk_down
+	walk_left
 # 414 "data//maps/VerdantPlateau/scripts.pory"
 	walk_down
 # 415 "data//maps/VerdantPlateau/scripts.pory"
@@ -827,94 +827,96 @@ VerdantPlateau_Movement_LeaderLeavesNorth:
 # 423 "data//maps/VerdantPlateau/scripts.pory"
 	walk_down
 # 424 "data//maps/VerdantPlateau/scripts.pory"
-	delay_8
+	walk_down
 # 425 "data//maps/VerdantPlateau/scripts.pory"
-	step_end
+	delay_8
 # 426 "data//maps/VerdantPlateau/scripts.pory"
-
+	step_end
 # 427 "data//maps/VerdantPlateau/scripts.pory"
-VerdantPlateau_Text_Maxie:
+
 # 428 "data//maps/VerdantPlateau/scripts.pory"
-	.string "Hm?\p"
+VerdantPlateau_Text_Maxie:
 # 429 "data//maps/VerdantPlateau/scripts.pory"
-	.string "My apologies, it's unusual to run into\n"
+	.string "Hm?\p"
 # 430 "data//maps/VerdantPlateau/scripts.pory"
-	.string "another trainer up here.$"
+	.string "My apologies, it's unusual to run into\n"
 # 431 "data//maps/VerdantPlateau/scripts.pory"
-
+	.string "another trainer up here.$"
 # 432 "data//maps/VerdantPlateau/scripts.pory"
-VerdantPlateau_Text_Maxie2:
+
 # 433 "data//maps/VerdantPlateau/scripts.pory"
-	.string "From up here there is such a clear view\n"
+VerdantPlateau_Text_Maxie2:
 # 434 "data//maps/VerdantPlateau/scripts.pory"
-	.string "of the land extending all around us…\p"
+	.string "From up here there is such a clear view\n"
 # 435 "data//maps/VerdantPlateau/scripts.pory"
-	.string "And the way the sunlight seems to burn\n"
+	.string "of the land extending all around us…\p"
 # 436 "data//maps/VerdantPlateau/scripts.pory"
-	.string "so bright…$" 
+	.string "And the way the sunlight seems to burn\n"
 # 437 "data//maps/VerdantPlateau/scripts.pory"
-
+	.string "so bright…$" 
 # 438 "data//maps/VerdantPlateau/scripts.pory"
-VerdantPlateau_Text_Maxie3:
+
 # 439 "data//maps/VerdantPlateau/scripts.pory"
-	.string "Can you imagine an entire region as\n"
+VerdantPlateau_Text_Maxie3:
 # 440 "data//maps/VerdantPlateau/scripts.pory"
-	.string "beautiful as this plateau?\p"
+	.string "Can you imagine an entire region as\n"
 # 441 "data//maps/VerdantPlateau/scripts.pory"
-	.string "What if the whole world could be this\n"
+	.string "beautiful as this plateau?\p"
 # 442 "data//maps/VerdantPlateau/scripts.pory"
-	.string "brilliant?$"
+	.string "What if the whole world could be this\n"
 # 443 "data//maps/VerdantPlateau/scripts.pory"
-
+	.string "brilliant?$"
 # 444 "data//maps/VerdantPlateau/scripts.pory"
-VerdantPlateau_Text_Maxie4:
+
 # 445 "data//maps/VerdantPlateau/scripts.pory"
-	.string "That's the type of world I want to see.$"
+VerdantPlateau_Text_Maxie4:
 # 446 "data//maps/VerdantPlateau/scripts.pory"
-
+	.string "That's the type of world I want to see.$"
 # 447 "data//maps/VerdantPlateau/scripts.pory"
-VerdantPlateau_Text_Maxie5:
+
 # 448 "data//maps/VerdantPlateau/scripts.pory"
-	.string "And to that end, I must depart.\p"
+VerdantPlateau_Text_Maxie5:
 # 449 "data//maps/VerdantPlateau/scripts.pory"
-	.string "What was your name?\p"
+	.string "And to that end, I must depart.\p"
 # 450 "data//maps/VerdantPlateau/scripts.pory"
-	.string "{PLAYER} is it?\p"
+	.string "What was your name?\p"
 # 451 "data//maps/VerdantPlateau/scripts.pory"
-	.string "Well {PLAYER}, maybe we'll cross paths again\n"
+	.string "{PLAYER} is it?\p"
 # 452 "data//maps/VerdantPlateau/scripts.pory"
-	.string "someday.\p"
+	.string "Well {PLAYER}, maybe we'll cross paths again\n"
 # 453 "data//maps/VerdantPlateau/scripts.pory"
-	.string "I wonder if we'll be living in a new world\n"
+	.string "someday.\p"
 # 454 "data//maps/VerdantPlateau/scripts.pory"
-	.string "when that time comes…\p"
+	.string "I wonder if we'll be living in a new world\n"
 # 455 "data//maps/VerdantPlateau/scripts.pory"
-	.string "Thank you for listening, {PLAYER}.\n"
+	.string "when that time comes…\p"
 # 456 "data//maps/VerdantPlateau/scripts.pory"
-	.string "Take this as a parting gift.$"
+	.string "Thank you for listening, {PLAYER}.\n"
 # 457 "data//maps/VerdantPlateau/scripts.pory"
-
+	.string "Take this as a parting gift.$"
 # 458 "data//maps/VerdantPlateau/scripts.pory"
-VerdantPlateau_Text_Maxie6:
-# 459 "data//maps/VerdantPlateau/scripts.pory"
-	.string "Goodbye for now…$"
-# 460 "data//maps/VerdantPlateau/scripts.pory"
 
+# 459 "data//maps/VerdantPlateau/scripts.pory"
+VerdantPlateau_Text_Maxie6:
+# 460 "data//maps/VerdantPlateau/scripts.pory"
+	.string "Goodbye for now…$"
 # 461 "data//maps/VerdantPlateau/scripts.pory"
-VerdantPlateau_Text_Archie:
+
 # 462 "data//maps/VerdantPlateau/scripts.pory"
-	.string "Talk to me again when I have my scripts\n"
+VerdantPlateau_Text_Archie:
 # 463 "data//maps/VerdantPlateau/scripts.pory"
+	.string "Talk to me again when I have my scripts\n"
+# 464 "data//maps/VerdantPlateau/scripts.pory"
 	.string "written!$"
 
 VerdantPlateau_EventScript_TeamLeader_Text_0:
-# 278 "data//maps/VerdantPlateau/scripts.pory"
+# 279 "data//maps/VerdantPlateau/scripts.pory"
 	.string "Oh?\p"
 	.string "Look at that…{PAUSE 20}\n"
 	.string "another trainer all the way up here!$"
 
 VerdantPlateau_EventScript_TeamLeader_Text_1:
-# 288 "data//maps/VerdantPlateau/scripts.pory"
+# 289 "data//maps/VerdantPlateau/scripts.pory"
 	.string "Gaze out on the vast expanse of\n"
 	.string "wilderness that is central HOENN…\p"
 	.string "Observe the great MT. CHIMNEY that\n"
@@ -923,7 +925,7 @@ VerdantPlateau_EventScript_TeamLeader_Text_1:
 	.string "frightening.$"
 
 VerdantPlateau_EventScript_TeamLeader_Text_2:
-# 298 "data//maps/VerdantPlateau/scripts.pory"
+# 299 "data//maps/VerdantPlateau/scripts.pory"
 	.string "It's right to be frightened.\p"
 	.string "The fire in that mountain paved the way\n"
 	.string "for human life…\p"
@@ -934,14 +936,14 @@ VerdantPlateau_EventScript_TeamLeader_Text_2:
 	.string "for expansion…$"
 
 VerdantPlateau_EventScript_TeamLeader_Text_3:
-# 311 "data//maps/VerdantPlateau/scripts.pory"
+# 312 "data//maps/VerdantPlateau/scripts.pory"
 	.string "But imagine…{PAUSE 20}{PAUSE 20}{PAUSE 20}\n"
 	.string "Imagine if it could all be washed away.\p"
 	.string "Imagine the vast sea\n"
 	.string "of possibility…{PAUSE 20} …{PAUSE 20} …{PAUSE 20} …{PAUSE 20} …{PAUSE 20}$"
 
 VerdantPlateau_EventScript_TeamLeader_Text_4:
-# 349 "data//maps/VerdantPlateau/scripts.pory"
+# 350 "data//maps/VerdantPlateau/scripts.pory"
 	.string "Ah shoot,\n"
 	.string "but I got lost in my thoughts!\p"
 	.string "I need to get going.\n"
@@ -949,7 +951,7 @@ VerdantPlateau_EventScript_TeamLeader_Text_4:
 	.string "You can have this as a parting gift.$"
 
 VerdantPlateau_EventScript_TeamLeader_Text_5:
-# 371 "data//maps/VerdantPlateau/scripts.pory"
+# 372 "data//maps/VerdantPlateau/scripts.pory"
 	.string "Maybe I'll see you around again out\n"
 	.string "there!\p"
 	.string "But look alive, kid;\n"
