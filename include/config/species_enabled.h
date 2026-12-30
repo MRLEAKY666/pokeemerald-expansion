@@ -432,7 +432,7 @@
 #define P_FAMILY_GRUBBIN                 TRUE
 #define P_FAMILY_CRABRAWLER              FALSE
 #define P_FAMILY_ORICORIO                FALSE
-#define P_FAMILY_CUTIEFLY                FALSE
+#define P_FAMILY_CUTIEFLY                TRUE
 #define P_FAMILY_ROCKRUFF                FALSE
 #define P_FAMILY_WISHIWASHI              FALSE
 #define P_FAMILY_MAREANIE                FALSE

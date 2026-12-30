@@ -88,8 +88,8 @@
 #define FLAG_ORIGINAL_MOSSDEEP_GAME_CORNER    0x42 //  Flag
 #define FLAG_DRAKE_DRACO_METEOR_TUTORING    0x43 //  Flag
 #define FLAG_WALLACE_SHOWED_BEAST    0x44 // 
-#define FLAG_UNUSED_0x045    0x45 // Unused Flag
-#define FLAG_UNUSED_0x046    0x46 // Unused Flag
+#define FLAG_VERDANT_PLATEAU_OWMON_1    0x45 // previously Unused Flag
+#define FLAG_VERDANT_PLATEAU_OWMON_2    0x46 // previously Unused Flag
 #define FLAG_UNUSED_0x047    0x47 // Unused Flag
 #define FLAG_UNUSED_0x048    0x48 // Unused Flag
 #define FLAG_UNUSED_0x049    0x49 // Unused Flag

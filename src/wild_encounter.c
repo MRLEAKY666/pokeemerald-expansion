@@ -1191,3 +1191,8 @@ bool32 MapHasNoEncounterData(void)
 {
     return (GetCurrentMapWildMonHeaderId() == HEADER_NONE);
 }
+
+void ConvertDailySeedToOWMon(u8 numSlots)
+{
+    gSpecialVar_0x8007 = gSaveBlock1Ptr->dailySeed % numSlots;
+}

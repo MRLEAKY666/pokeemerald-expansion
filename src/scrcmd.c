@@ -69,6 +69,7 @@
 #include "constants/party_menu.h"
 #include "time_events.h"
 #include "trade.h"
+#include "wild_encounter.h"
 
 typedef u16 (*SpecialFunc)(void);
 typedef void (*NativeFunc)(struct ScriptContext *ctx);
@@ -3636,6 +3637,15 @@ bool8 ScrCmd_GenerateRoamingNPCTrade(struct ScriptContext *ctx)
     u32 flagId = ScriptReadHalfword(ctx);
 
     GenerateRoamingNPCTrade(flagId);
+
+    return FALSE;
+}
+
+bool8 ScrCmd_ConvertDailySeedToOWMon(struct ScriptContext *ctx)
+{
+    u8 numSlots = ScriptReadHalfword(ctx);
+
+    ConvertDailySeedToOWMon(numSlots);
 
     return FALSE;
 }

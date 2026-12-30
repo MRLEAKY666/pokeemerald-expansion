@@ -615,6 +615,20 @@ void ResetWildOverworldMons(void)
             FlagClear(FLAG_LAVARBOR_TUNNEL_ORTHWORM);
         }
     }
+    if (FlagGet(FLAG_VERDANT_PLATEAU_OWMON_1))
+    {
+        if (Random() % 2)
+        {
+            FlagClear(FLAG_VERDANT_PLATEAU_OWMON_1);
+        }
+    }
+    if (FlagGet(FLAG_VERDANT_PLATEAU_OWMON_2))
+    {
+        if (Random() % 2)
+        {
+            FlagClear(FLAG_VERDANT_PLATEAU_OWMON_2);
+        }
+    }
 }
 
 void RestockBerryMasterCellar(void)

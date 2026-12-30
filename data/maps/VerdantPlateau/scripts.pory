@@ -13,6 +13,111 @@ VerdantPlateau_OnLoad:
 	call_if_eq VAR_TIME_OF_DAY, 4, VerdantPlateau_EventScript_SetSun
 	call_if_eq VAR_TIME_OF_DAY, 5, VerdantPlateau_EventScript_SetSun
 	call_if_unset FLAG_PLATEAU_LEADER_EVENT, VerdantPlateau_EventScript_SetupTeamLeaderGfxId
+	call VerdantPlateau_EventScript_SetupOWMons
+	end
+
+`
+
+const VAR_OW_MON_1 = VAR_TEMP_1
+
+const VAR_OW_MON_2 = VAR_TEMP_2 
+
+const VAR_OWMON1_ABILITY = VAR_TEMP_3
+
+const VAR_OWMON2_ABILITY = VAR_TEMP_4
+
+script VerdantPlateau_EventScript_SetupOWMons{
+	if (var(VAR_TIME_OF_DAY) > 1 && var(VAR_TIME_OF_DAY) <= 5){ // daytime
+		generatedailyowmon(4)
+		switch(var(VAR_0x8007)){ // assign mon 1 (on cliff)
+			case 0: setvar(VAR_TEMP_5, OBJ_EVENT_GFX_SPECIES(IVYSAUR))
+					copyvar(VAR_OBJ_GFX_ID_1, VAR_TEMP_5)
+					setvar(VAR_OW_MON_1, SPECIES_IVYSAUR)
+					setvar(VAR_OWMON1_ABILITY, 2)
+			case 1: setvar(VAR_TEMP_5, OBJ_EVENT_GFX_SPECIES(LILLIGANT_HISUI))
+					copyvar(VAR_OBJ_GFX_ID_1, VAR_TEMP_5)
+					setvar(VAR_OW_MON_1, SPECIES_LILLIGANT_HISUI)
+					setvar(VAR_OWMON1_ABILITY, 0)
+			case 2: setvar(VAR_TEMP_5, OBJ_EVENT_GFX_SPECIES(SCOVILLAIN))
+					copyvar(VAR_OBJ_GFX_ID_1, VAR_TEMP_5)
+					setvar(VAR_OW_MON_1, SPECIES_SCOVILLAIN)
+					setvar(VAR_OWMON1_ABILITY, 0)
+			case 3: setvar(VAR_TEMP_5, OBJ_EVENT_GFX_SPECIES(ESPEON))
+					copyvar(VAR_OBJ_GFX_ID_1, VAR_TEMP_5)
+					setvar(VAR_OW_MON_1, SPECIES_ESPEON)
+					setvar(VAR_OWMON1_ABILITY, 2)
+		}
+		generatedailyowmon(4)
+		switch(var(VAR_0x8007)){ // assign mon 2 (on main plateau)
+			case 0: setvar(VAR_TEMP_5, OBJ_EVENT_GFX_SPECIES(LILLIGANT_HISUI))
+					copyvar(VAR_OBJ_GFX_ID_2, VAR_TEMP_5)
+					setvar(VAR_OW_MON_2, SPECIES_LILLIGANT_HISUI)
+					setvar(VAR_OWMON2_ABILITY, 0)
+			case 1: setvar(VAR_TEMP_5, OBJ_EVENT_GFX_SPECIES(SCOVILLAIN))
+					copyvar(VAR_OBJ_GFX_ID_2, VAR_TEMP_5)
+					setvar(VAR_OW_MON_2, SPECIES_SCOVILLAIN)
+					setvar(VAR_OWMON2_ABILITY, 0)
+			case 2: setvar(VAR_TEMP_5, OBJ_EVENT_GFX_SPECIES(WHIMSICOTT))
+					copyvar(VAR_OBJ_GFX_ID_2, VAR_TEMP_5)
+					setvar(VAR_OW_MON_2, SPECIES_WHIMSICOTT)
+					setvar(VAR_OWMON2_ABILITY, 2)
+			case 3: setvar(VAR_TEMP_5, OBJ_EVENT_GFX_SPECIES(CHERRIM))
+					copyvar(VAR_OBJ_GFX_ID_2, VAR_TEMP_5)
+					setvar(VAR_OW_MON_2, SPECIES_CHERRIM)
+		}
+	}
+	else{ // nighttime
+		generatedailyowmon(4)
+		switch(var(VAR_0x8007)){ // assign mon 1 (on cliff)
+			case 0: setvar(VAR_TEMP_5, OBJ_EVENT_GFX_SPECIES(SYLVEON))
+					copyvar(VAR_OBJ_GFX_ID_1, VAR_TEMP_5)
+					setvar(VAR_OW_MON_1, SPECIES_SYLVEON)
+					setvar(VAR_OWMON1_ABILITY, 2)
+			case 1: setvar(VAR_TEMP_5, OBJ_EVENT_GFX_SPECIES(WHIMSICOTT))
+					copyvar(VAR_OBJ_GFX_ID_1, VAR_TEMP_5)
+					setvar(VAR_OW_MON_1, SPECIES_WHIMSICOTT)
+					setvar(VAR_OWMON1_ABILITY, 2)
+			case 2: setvar(VAR_TEMP_5, OBJ_EVENT_GFX_SPECIES(TOGETIC))
+					copyvar(VAR_OBJ_GFX_ID_1, VAR_TEMP_5)
+					setvar(VAR_OW_MON_1, SPECIES_TOGETIC)
+					setvar(VAR_OWMON1_ABILITY, 2)
+			case 3: setvar(VAR_TEMP_5, OBJ_EVENT_GFX_SPECIES(UMBREON))
+					copyvar(VAR_OBJ_GFX_ID_1, VAR_TEMP_5)
+					setvar(VAR_OW_MON_1, SPECIES_UMBREON)
+					setvar(VAR_OWMON1_ABILITY, 0)
+		}
+		generatedailyowmon(4)
+		switch(var(VAR_0x8007)){ // assign mon 2 (on main plateau)
+			case 0: setvar(VAR_TEMP_5, OBJ_EVENT_GFX_SPECIES(WHIMSICOTT))
+					copyvar(VAR_OBJ_GFX_ID_2, VAR_TEMP_5)
+					setvar(VAR_OW_MON_2, SPECIES_WHIMSICOTT)
+					setvar(VAR_OWMON2_ABILITY, 0)
+			case 1: setvar(VAR_TEMP_5, OBJ_EVENT_GFX_SPECIES(RIBOMBEE))
+					copyvar(VAR_OBJ_GFX_ID_2, VAR_TEMP_5)
+					setvar(VAR_OW_MON_2, SPECIES_RIBOMBEE)
+					setvar(VAR_OWMON2_ABILITY, 2)
+			case 2: setvar(VAR_TEMP_5, OBJ_EVENT_GFX_SPECIES(CLEFABLE))
+					copyvar(VAR_OBJ_GFX_ID_2, VAR_TEMP_5)
+					setvar(VAR_OW_MON_2, SPECIES_CLEFABLE)
+					setvar(VAR_OWMON2_ABILITY, 1)
+			case 3: setvar(VAR_TEMP_5, OBJ_EVENT_GFX_SPECIES(AZUMARILL))
+					copyvar(VAR_OBJ_GFX_ID_2, VAR_TEMP_5)
+					setvar(VAR_OW_MON_2, SPECIES_AZUMARILL)
+					setvar(VAR_OWMON2_ABILITY, 1)
+		}
+	}
+}
+
+raw`
+
+VerdantPlateau_EventScript_DefeatedWildMon::
+    goto Common_EventScript_RemoveStaticPokemon
+	release
+	end
+
+VerdantPlateau_EventScript_RanWildMon::
+	goto Common_EventScript_WildMonFled
+	release
 	end
 
 VerdantPlateau_EventScript_SetSun::
@@ -383,6 +488,52 @@ script VerdantPlateau_EventScript_TeamLeader{
 	}
 	waitmovement(LOCALID_TEAMLEADER)
 	removeobject(LOCALID_TEAMLEADER)
+	release
+	end
+}
+
+script VerdantPlateau_EventScript_OWMon1{ // on cliff
+	lock
+	faceplayer
+	waitse
+	playmoncry(VAR_OW_MON_1, CRY_MODE_ENCOUNTER)
+	createmon(1, 0, VAR_OW_MON_1, 40, abilityNum=VAR_OWMON1_ABILITY)
+	copyvar(VAR_0x8004, VAR_OW_MON_1)
+	delay(10)
+	waitmoncry
+	closemessage
+	setwildbossmon(1)
+	setflag(FLAG_SYS_CTRL_OBJ_DELETE)
+	dowildbattle
+	clearflag(FLAG_SYS_CTRL_OBJ_DELETE)
+	endwildbossmon
+    specialvar(VAR_RESULT, GetBattleOutcome)
+	goto_if_eq(VAR_RESULT, B_OUTCOME_WON, VerdantPlateau_EventScript_DefeatedWildMon)
+    goto_if_eq(VAR_RESULT, B_OUTCOME_RAN, VerdantPlateau_EventScript_RanWildMon)
+    goto_if_eq(VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, VerdantPlateau_EventScript_RanWildMon)
+	release
+	end
+}
+
+script VerdantPlateau_EventScript_OWMon2{ // on main plateau
+	lock
+	faceplayer
+	waitse
+	playmoncry(VAR_OW_MON_2, CRY_MODE_ENCOUNTER)
+	createmon(1, 0, VAR_OW_MON_2, 30, abilityNum=VAR_OWMON2_ABILITY)
+	copyvar(VAR_0x8004, VAR_OW_MON_2)
+	delay(10)
+	waitmoncry
+	closemessage
+	setwildbossmon(1)
+	setflag(FLAG_SYS_CTRL_OBJ_DELETE)
+	dowildbattle
+	clearflag(FLAG_SYS_CTRL_OBJ_DELETE)
+	endwildbossmon
+    specialvar(VAR_RESULT, GetBattleOutcome)
+	goto_if_eq(VAR_RESULT, B_OUTCOME_WON, VerdantPlateau_EventScript_DefeatedWildMon)
+    goto_if_eq(VAR_RESULT, B_OUTCOME_RAN, VerdantPlateau_EventScript_RanWildMon)
+    goto_if_eq(VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, VerdantPlateau_EventScript_RanWildMon)
 	release
 	end
 }

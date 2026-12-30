@@ -3226,3 +3226,9 @@
 	.macro sendpartymontofirstpcslot
 	callnative SendPartyMonToFirstPCSlot, requests_effects=0
 	.endm
+
+	@ generate inventory for roaming trader and assign to variables
+	.macro generatedailyowmon slots:req
+		callnative ScrCmd_ConvertDailySeedToOWMon, requests_effects=0
+		.2byte \slots
+	.endm
