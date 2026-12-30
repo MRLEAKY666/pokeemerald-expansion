@@ -208,32 +208,34 @@ LavaridgeSauna_EventScript_FindTunnelManiac_6:
 	case 2, LavaridgeSauna_EventScript_FindTunnelManiac_37
 LavaridgeSauna_EventScript_FindTunnelManiac_33:
 # 350 "data//maps/LavaridgeSauna/scripts.pory"
-	addvar VAR_TEMP_4, 1
+	cleartrainerflag TRAINER_RANDOM_SAUNA_OLD_MAN
 # 351 "data//maps/LavaridgeSauna/scripts.pory"
-	delay 10
+	addvar VAR_TEMP_4, 1
 # 352 "data//maps/LavaridgeSauna/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	delay 10
 # 353 "data//maps/LavaridgeSauna/scripts.pory"
-	removeobject VAR_LAST_TALKED
+	fadescreen FADE_TO_BLACK
 # 354 "data//maps/LavaridgeSauna/scripts.pory"
+	removeobject VAR_LAST_TALKED
+# 355 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_TEMP_4, 5
 	goto_if_eq LavaridgeSauna_EventScript_FindTunnelManiac_46
 LavaridgeSauna_EventScript_FindTunnelManiac_45:
-# 393 "data//maps/LavaridgeSauna/scripts.pory"
-	playse SE_EXIT
 # 394 "data//maps/LavaridgeSauna/scripts.pory"
-	waitse
+	playse SE_EXIT
 # 395 "data//maps/LavaridgeSauna/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	waitse
 # 396 "data//maps/LavaridgeSauna/scripts.pory"
+	fadescreen FADE_FROM_BLACK
+# 397 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_TEMP_4, 5
 	goto_if_eq LavaridgeSauna_EventScript_FindTunnelManiac_51
 LavaridgeSauna_EventScript_FindTunnelManiac_19:
-# 409 "data//maps/LavaridgeSauna/scripts.pory"
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-# 410 "data//maps/LavaridgeSauna/scripts.pory"
-	waitmovement
 # 411 "data//maps/LavaridgeSauna/scripts.pory"
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
+# 412 "data//maps/LavaridgeSauna/scripts.pory"
+	waitmovement
+# 413 "data//maps/LavaridgeSauna/scripts.pory"
 	release
 	end
 
@@ -403,31 +405,31 @@ LavaridgeSauna_EventScript_FindTunnelManiac_42:
 	goto LavaridgeSauna_EventScript_FindTunnelManiac_41
 
 LavaridgeSauna_EventScript_FindTunnelManiac_46:
-# 355 "data//maps/LavaridgeSauna/scripts.pory"
-	hidefollower
 # 356 "data//maps/LavaridgeSauna/scripts.pory"
-	getplayerxy VAR_TEMP_E, VAR_TEMP_F
+	hidefollower
 # 357 "data//maps/LavaridgeSauna/scripts.pory"
-	getobjectfacingdirection LOCALID_PLAYER, VAR_RESULT
+	getplayerxy VAR_TEMP_E, VAR_TEMP_F
 # 358 "data//maps/LavaridgeSauna/scripts.pory"
-	addobject LOCALID_SAUNA_SAUNAATTENDANT
+	getobjectfacingdirection LOCALID_PLAYER, VAR_RESULT
 # 359 "data//maps/LavaridgeSauna/scripts.pory"
-	showobjectat LOCALID_SAUNA_SAUNAATTENDANT, MAP_LAVARIDGE_SAUNA
+	addobject LOCALID_SAUNA_SAUNAATTENDANT
 # 360 "data//maps/LavaridgeSauna/scripts.pory"
+	showobjectat LOCALID_SAUNA_SAUNAATTENDANT, MAP_LAVARIDGE_SAUNA
+# 361 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, DIR_NORTH
 	goto_if_eq LavaridgeSauna_EventScript_FindTunnelManiac_64
 LavaridgeSauna_EventScript_FindTunnelManiac_62:
-# 368 "data//maps/LavaridgeSauna/scripts.pory"
+# 369 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, DIR_NORTH
 	goto_if_eq LavaridgeSauna_EventScript_FindTunnelManiac_61
 LavaridgeSauna_EventScript_FindTunnelManiac_59:
-# 376 "data//maps/LavaridgeSauna/scripts.pory"
+# 377 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, DIR_WEST
 	goto_if_eq LavaridgeSauna_EventScript_FindTunnelManiac_55
-# 376 "data//maps/LavaridgeSauna/scripts.pory"
+# 377 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, DIR_EAST
 	goto_if_eq LavaridgeSauna_EventScript_FindTunnelManiac_55
-# 384 "data//maps/LavaridgeSauna/scripts.pory"
+# 385 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, DIR_SOUTH
 	goto_if_eq LavaridgeSauna_EventScript_FindTunnelManiac_56
 	goto LavaridgeSauna_EventScript_FindTunnelManiac_45
@@ -438,84 +440,86 @@ LavaridgeSauna_EventScript_FindTunnelManiac_49:
 	goto LavaridgeSauna_EventScript_FindTunnelManiac_48
 
 LavaridgeSauna_EventScript_FindTunnelManiac_51:
-# 397 "data//maps/LavaridgeSauna/scripts.pory"
-	delay 40
 # 398 "data//maps/LavaridgeSauna/scripts.pory"
+	delay 40
+# 399 "data//maps/LavaridgeSauna/scripts.pory"
 	msgbox LavaridgeSauna_EventScript_FindTunnelManiac_Text_37, MSGBOX_DEFAULT
-# 401 "data//maps/LavaridgeSauna/scripts.pory"
-	closemessage
 # 402 "data//maps/LavaridgeSauna/scripts.pory"
-	delay 15
+	closemessage
 # 403 "data//maps/LavaridgeSauna/scripts.pory"
-	fadescreen FADE_TO_BLACK
-# 404 "data//maps/LavaridgeSauna/scripts.pory"
 	delay 15
+# 404 "data//maps/LavaridgeSauna/scripts.pory"
+	fadescreen FADE_TO_BLACK
 # 405 "data//maps/LavaridgeSauna/scripts.pory"
-	playse SE_EXIT
+	delay 15
 # 406 "data//maps/LavaridgeSauna/scripts.pory"
+	playse SE_EXIT
+# 407 "data//maps/LavaridgeSauna/scripts.pory"
 	warp MAP_LAVARIDGE_TOWN, 10, 7
+# 408 "data//maps/LavaridgeSauna/scripts.pory"
+	waitstate
 	goto LavaridgeSauna_EventScript_FindTunnelManiac_19
 
 LavaridgeSauna_EventScript_FindTunnelManiac_53:
-# 361 "data//maps/LavaridgeSauna/scripts.pory"
+# 362 "data//maps/LavaridgeSauna/scripts.pory"
 	addvar VAR_TEMP_E, 1
-# 363 "data//maps/LavaridgeSauna/scripts.pory"
-	setobjectxy LOCALID_SAUNA_SAUNAATTENDANT, VAR_TEMP_E, VAR_TEMP_F
 # 364 "data//maps/LavaridgeSauna/scripts.pory"
-	applymovement LOCALID_SAUNA_SAUNAATTENDANT, Common_Movement_WalkInPlaceLeft
+	setobjectxy LOCALID_SAUNA_SAUNAATTENDANT, VAR_TEMP_E, VAR_TEMP_F
 # 365 "data//maps/LavaridgeSauna/scripts.pory"
-	waitmovement
+	applymovement LOCALID_SAUNA_SAUNAATTENDANT, Common_Movement_WalkInPlaceLeft
 # 366 "data//maps/LavaridgeSauna/scripts.pory"
+	waitmovement
+# 367 "data//maps/LavaridgeSauna/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceRight
 	goto LavaridgeSauna_EventScript_FindTunnelManiac_45
 
 LavaridgeSauna_EventScript_FindTunnelManiac_54:
-# 369 "data//maps/LavaridgeSauna/scripts.pory"
+# 370 "data//maps/LavaridgeSauna/scripts.pory"
 	addvar VAR_TEMP_E, -1
-# 371 "data//maps/LavaridgeSauna/scripts.pory"
-	setobjectxy LOCALID_SAUNA_SAUNAATTENDANT, VAR_TEMP_E, VAR_TEMP_F
 # 372 "data//maps/LavaridgeSauna/scripts.pory"
-	applymovement LOCALID_SAUNA_SAUNAATTENDANT, Common_Movement_WalkInPlaceRight
+	setobjectxy LOCALID_SAUNA_SAUNAATTENDANT, VAR_TEMP_E, VAR_TEMP_F
 # 373 "data//maps/LavaridgeSauna/scripts.pory"
-	waitmovement
+	applymovement LOCALID_SAUNA_SAUNAATTENDANT, Common_Movement_WalkInPlaceRight
 # 374 "data//maps/LavaridgeSauna/scripts.pory"
+	waitmovement
+# 375 "data//maps/LavaridgeSauna/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceLeft
 	goto LavaridgeSauna_EventScript_FindTunnelManiac_45
 
 LavaridgeSauna_EventScript_FindTunnelManiac_55:
-# 377 "data//maps/LavaridgeSauna/scripts.pory"
+# 378 "data//maps/LavaridgeSauna/scripts.pory"
 	addvar VAR_TEMP_F, 1
-# 379 "data//maps/LavaridgeSauna/scripts.pory"
-	setobjectxy LOCALID_SAUNA_SAUNAATTENDANT, VAR_TEMP_E, VAR_TEMP_F
 # 380 "data//maps/LavaridgeSauna/scripts.pory"
-	applymovement LOCALID_SAUNA_SAUNAATTENDANT, Common_Movement_WalkInPlaceUp
+	setobjectxy LOCALID_SAUNA_SAUNAATTENDANT, VAR_TEMP_E, VAR_TEMP_F
 # 381 "data//maps/LavaridgeSauna/scripts.pory"
-	waitmovement
+	applymovement LOCALID_SAUNA_SAUNAATTENDANT, Common_Movement_WalkInPlaceUp
 # 382 "data//maps/LavaridgeSauna/scripts.pory"
+	waitmovement
+# 383 "data//maps/LavaridgeSauna/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceDown
 	goto LavaridgeSauna_EventScript_FindTunnelManiac_45
 
 LavaridgeSauna_EventScript_FindTunnelManiac_56:
-# 385 "data//maps/LavaridgeSauna/scripts.pory"
+# 386 "data//maps/LavaridgeSauna/scripts.pory"
 	addvar VAR_TEMP_E, 1
-# 387 "data//maps/LavaridgeSauna/scripts.pory"
-	setobjectxy LOCALID_SAUNA_SAUNAATTENDANT, VAR_TEMP_E, VAR_TEMP_F
 # 388 "data//maps/LavaridgeSauna/scripts.pory"
-	applymovement LOCALID_SAUNA_SAUNAATTENDANT, Common_Movement_WalkInPlaceLeft
+	setobjectxy LOCALID_SAUNA_SAUNAATTENDANT, VAR_TEMP_E, VAR_TEMP_F
 # 389 "data//maps/LavaridgeSauna/scripts.pory"
-	waitmovement
+	applymovement LOCALID_SAUNA_SAUNAATTENDANT, Common_Movement_WalkInPlaceLeft
 # 390 "data//maps/LavaridgeSauna/scripts.pory"
+	waitmovement
+# 391 "data//maps/LavaridgeSauna/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceRight
 	goto LavaridgeSauna_EventScript_FindTunnelManiac_45
 
 LavaridgeSauna_EventScript_FindTunnelManiac_61:
-# 368 "data//maps/LavaridgeSauna/scripts.pory"
+# 369 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_TEMP_E, 12
 	goto_if_gt LavaridgeSauna_EventScript_FindTunnelManiac_54
 	goto LavaridgeSauna_EventScript_FindTunnelManiac_59
 
 LavaridgeSauna_EventScript_FindTunnelManiac_64:
-# 360 "data//maps/LavaridgeSauna/scripts.pory"
+# 361 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_TEMP_E, 12
 	goto_if_lt LavaridgeSauna_EventScript_FindTunnelManiac_53
 	goto LavaridgeSauna_EventScript_FindTunnelManiac_62
@@ -824,397 +828,397 @@ LavaridgeSauna_EventScript_FindTunnelManiac_125:
 
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon::
-# 416 "data//maps/LavaridgeSauna/scripts.pory"
+# 418 "data//maps/LavaridgeSauna/scripts.pory"
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons
-# 417 "data//maps/LavaridgeSauna/scripts.pory"
+# 419 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, 1
 	goto_if_le LavaridgeSauna_EventScript_GiveAnotherDiggingMon_2
-# 430 "data//maps/LavaridgeSauna/scripts.pory"
-	hidefollower
-# 431 "data//maps/LavaridgeSauna/scripts.pory"
-	special ChoosePartyMon
 # 432 "data//maps/LavaridgeSauna/scripts.pory"
-	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	hidefollower
 # 433 "data//maps/LavaridgeSauna/scripts.pory"
+	special ChoosePartyMon
+# 434 "data//maps/LavaridgeSauna/scripts.pory"
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+# 435 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, SPECIES_DIGLETT
 	goto_if_eq LavaridgeSauna_EventScript_GiveAnotherDiggingMon_5
-# 433 "data//maps/LavaridgeSauna/scripts.pory"
+# 435 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, SPECIES_DUGTRIO
 	goto_if_eq LavaridgeSauna_EventScript_GiveAnotherDiggingMon_5
-# 434 "data//maps/LavaridgeSauna/scripts.pory"
+# 436 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, SPECIES_BUNNELBY
 	goto_if_eq LavaridgeSauna_EventScript_GiveAnotherDiggingMon_5
-# 434 "data//maps/LavaridgeSauna/scripts.pory"
+# 436 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, SPECIES_DIGGERSBY
 	goto_if_eq LavaridgeSauna_EventScript_GiveAnotherDiggingMon_5
-# 435 "data//maps/LavaridgeSauna/scripts.pory"
+# 437 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, SPECIES_DRILBUR
 	goto_if_eq LavaridgeSauna_EventScript_GiveAnotherDiggingMon_5
-# 435 "data//maps/LavaridgeSauna/scripts.pory"
+# 437 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, SPECIES_EXCADRILL
 	goto_if_eq LavaridgeSauna_EventScript_GiveAnotherDiggingMon_5
-# 553 "data//maps/LavaridgeSauna/scripts.pory"
+# 555 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
 	goto_if_eq LavaridgeSauna_EventScript_GiveAnotherDiggingMon_6
-# 559 "data//maps/LavaridgeSauna/scripts.pory"
+# 561 "data//maps/LavaridgeSauna/scripts.pory"
 	msgbox LavaridgeSauna_EventScript_FindTunnelManiac_Text_29, MSGBOX_DEFAULT
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_4:
-# 564 "data//maps/LavaridgeSauna/scripts.pory"
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-# 565 "data//maps/LavaridgeSauna/scripts.pory"
-	waitmovement
 # 566 "data//maps/LavaridgeSauna/scripts.pory"
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
+# 567 "data//maps/LavaridgeSauna/scripts.pory"
+	waitmovement
+# 568 "data//maps/LavaridgeSauna/scripts.pory"
 	release
 	end
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_2:
-# 418 "data//maps/LavaridgeSauna/scripts.pory"
-	delay 30
-# 419 "data//maps/LavaridgeSauna/scripts.pory"
-	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
 # 420 "data//maps/LavaridgeSauna/scripts.pory"
-	playse SE_PIN
+	delay 30
 # 421 "data//maps/LavaridgeSauna/scripts.pory"
-	waitse
+	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
 # 422 "data//maps/LavaridgeSauna/scripts.pory"
+	playse SE_PIN
+# 423 "data//maps/LavaridgeSauna/scripts.pory"
+	waitse
+# 424 "data//maps/LavaridgeSauna/scripts.pory"
 	msgbox LavaridgeSauna_EventScript_FindTunnelManiac_Text_2, MSGBOX_DEFAULT
-# 425 "data//maps/LavaridgeSauna/scripts.pory"
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-# 426 "data//maps/LavaridgeSauna/scripts.pory"
-	waitmovement
 # 427 "data//maps/LavaridgeSauna/scripts.pory"
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
+# 428 "data//maps/LavaridgeSauna/scripts.pory"
+	waitmovement
+# 429 "data//maps/LavaridgeSauna/scripts.pory"
 	release
 	end
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_5:
-# 436 "data//maps/LavaridgeSauna/scripts.pory"
+# 438 "data//maps/LavaridgeSauna/scripts.pory"
 	special BufferMonNickname
-# 437 "data//maps/LavaridgeSauna/scripts.pory"
+# 439 "data//maps/LavaridgeSauna/scripts.pory"
 	msgbox LavaridgeSauna_EventScript_GiveAnotherDiggingMon_Text_0, MSGBOX_YESNO
-# 440 "data//maps/LavaridgeSauna/scripts.pory"
+# 442 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq LavaridgeSauna_EventScript_GiveAnotherDiggingMon_20
-# 549 "data//maps/LavaridgeSauna/scripts.pory"
+# 551 "data//maps/LavaridgeSauna/scripts.pory"
 	msgbox LavaridgeSauna_EventScript_FindTunnelManiac_Text_27, MSGBOX_DEFAULT
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_4
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_6:
-# 554 "data//maps/LavaridgeSauna/scripts.pory"
+# 556 "data//maps/LavaridgeSauna/scripts.pory"
 	msgbox LavaridgeSauna_EventScript_FindTunnelManiac_Text_28
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_4
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_20:
-# 441 "data//maps/LavaridgeSauna/scripts.pory"
-	delay 10
-# 442 "data//maps/LavaridgeSauna/scripts.pory"
-	getobjectfacingdirection LOCALID_PLAYER, VAR_RESULT
 # 443 "data//maps/LavaridgeSauna/scripts.pory"
+	delay 10
+# 444 "data//maps/LavaridgeSauna/scripts.pory"
+	getobjectfacingdirection LOCALID_PLAYER, VAR_RESULT
+# 445 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, DIR_NORTH
 	goto_if_eq LavaridgeSauna_EventScript_GiveAnotherDiggingMon_24
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_23:
-# 446 "data//maps/LavaridgeSauna/scripts.pory"
+# 448 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, DIR_SOUTH
 	goto_if_eq LavaridgeSauna_EventScript_GiveAnotherDiggingMon_27
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_26:
-# 449 "data//maps/LavaridgeSauna/scripts.pory"
+# 451 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, DIR_EAST
 	goto_if_eq LavaridgeSauna_EventScript_GiveAnotherDiggingMon_30
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_29:
-# 452 "data//maps/LavaridgeSauna/scripts.pory"
+# 454 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, DIR_WEST
 	goto_if_eq LavaridgeSauna_EventScript_GiveAnotherDiggingMon_33
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_32:
-# 455 "data//maps/LavaridgeSauna/scripts.pory"
+# 457 "data//maps/LavaridgeSauna/scripts.pory"
 	waitmovement
-# 456 "data//maps/LavaridgeSauna/scripts.pory"
-	message LavaridgeSauna_EventScript_FindTunnelManiac_Text_4
 # 458 "data//maps/LavaridgeSauna/scripts.pory"
-	playfanfare MUS_TOO_BAD
-# 459 "data//maps/LavaridgeSauna/scripts.pory"
-	waitfanfare
+	message LavaridgeSauna_EventScript_FindTunnelManiac_Text_4
 # 460 "data//maps/LavaridgeSauna/scripts.pory"
-	callnative DeleteMonFromParty
+	playfanfare MUS_TOO_BAD
 # 461 "data//maps/LavaridgeSauna/scripts.pory"
-	updatefollowingmon
+	waitfanfare
 # 462 "data//maps/LavaridgeSauna/scripts.pory"
+	callnative DeleteMonFromParty
+# 463 "data//maps/LavaridgeSauna/scripts.pory"
+	updatefollowingmon
+# 464 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_LAVARBOR_TUNNEL_QUEST_STATE, 16
 	goto_if_le LavaridgeSauna_EventScript_GiveAnotherDiggingMon_36
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35:
-# 517 "data//maps/LavaridgeSauna/scripts.pory"
+# 519 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_LAVARBOR_TUNNEL_QUEST_STATE, 17
 	goto_if_eq LavaridgeSauna_EventScript_GiveAnotherDiggingMon_38
-# 536 "data//maps/LavaridgeSauna/scripts.pory"
+# 538 "data//maps/LavaridgeSauna/scripts.pory"
 	msgbox LavaridgeSauna_EventScript_GiveAnotherDiggingMon_Text_1, MSGBOX_DEFAULT
-# 539 "data//maps/LavaridgeSauna/scripts.pory"
+# 541 "data//maps/LavaridgeSauna/scripts.pory"
 	msgbox LavaridgeSauna_EventScript_FindTunnelManiac_Text_25, MSGBOX_YESNO
-# 540 "data//maps/LavaridgeSauna/scripts.pory"
+# 542 "data//maps/LavaridgeSauna/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq LavaridgeSauna_EventScript_GiveAnotherDiggingMon_60
-# 544 "data//maps/LavaridgeSauna/scripts.pory"
+# 546 "data//maps/LavaridgeSauna/scripts.pory"
 	msgbox LavaridgeSauna_EventScript_FindTunnelManiac_Text_26, MSGBOX_DEFAULT
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_4
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_24:
-# 444 "data//maps/LavaridgeSauna/scripts.pory"
+# 446 "data//maps/LavaridgeSauna/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceUp
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_23
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_27:
-# 447 "data//maps/LavaridgeSauna/scripts.pory"
+# 449 "data//maps/LavaridgeSauna/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceDown
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_26
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_30:
-# 450 "data//maps/LavaridgeSauna/scripts.pory"
+# 452 "data//maps/LavaridgeSauna/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceRight
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_29
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_33:
-# 453 "data//maps/LavaridgeSauna/scripts.pory"
+# 455 "data//maps/LavaridgeSauna/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceLeft
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_32
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_36:
-# 463 "data//maps/LavaridgeSauna/scripts.pory"
-	addvar VAR_LAVARBOR_TUNNEL_QUEST_STATE, 1
-# 464 "data//maps/LavaridgeSauna/scripts.pory"
-	switch VAR_LAVARBOR_TUNNEL_QUEST_STATE
 # 465 "data//maps/LavaridgeSauna/scripts.pory"
-	case 0, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_42
+	addvar VAR_LAVARBOR_TUNNEL_QUEST_STATE, 1
+# 466 "data//maps/LavaridgeSauna/scripts.pory"
+	switch VAR_LAVARBOR_TUNNEL_QUEST_STATE
 # 467 "data//maps/LavaridgeSauna/scripts.pory"
-	case 1, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_43
+	case 0, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_42
 # 469 "data//maps/LavaridgeSauna/scripts.pory"
-	case 2, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_44
+	case 1, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_43
 # 471 "data//maps/LavaridgeSauna/scripts.pory"
+	case 2, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_44
+# 473 "data//maps/LavaridgeSauna/scripts.pory"
 	case 3, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_45
-# 474 "data//maps/LavaridgeSauna/scripts.pory"
+# 476 "data//maps/LavaridgeSauna/scripts.pory"
 	case 4, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_46
-# 477 "data//maps/LavaridgeSauna/scripts.pory"
+# 479 "data//maps/LavaridgeSauna/scripts.pory"
 	case 5, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_47
-# 480 "data//maps/LavaridgeSauna/scripts.pory"
+# 482 "data//maps/LavaridgeSauna/scripts.pory"
 	case 6, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_48
-# 483 "data//maps/LavaridgeSauna/scripts.pory"
+# 485 "data//maps/LavaridgeSauna/scripts.pory"
 	case 7, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_49
-# 486 "data//maps/LavaridgeSauna/scripts.pory"
+# 488 "data//maps/LavaridgeSauna/scripts.pory"
 	case 8, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_50
-# 489 "data//maps/LavaridgeSauna/scripts.pory"
+# 491 "data//maps/LavaridgeSauna/scripts.pory"
 	case 9, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_51
-# 492 "data//maps/LavaridgeSauna/scripts.pory"
+# 494 "data//maps/LavaridgeSauna/scripts.pory"
 	case 10, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_52
-# 495 "data//maps/LavaridgeSauna/scripts.pory"
+# 497 "data//maps/LavaridgeSauna/scripts.pory"
 	case 11, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_53
-# 498 "data//maps/LavaridgeSauna/scripts.pory"
+# 500 "data//maps/LavaridgeSauna/scripts.pory"
 	case 12, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_54
-# 501 "data//maps/LavaridgeSauna/scripts.pory"
+# 503 "data//maps/LavaridgeSauna/scripts.pory"
 	case 13, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_55
-# 504 "data//maps/LavaridgeSauna/scripts.pory"
+# 506 "data//maps/LavaridgeSauna/scripts.pory"
 	case 14, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_56
-# 507 "data//maps/LavaridgeSauna/scripts.pory"
+# 509 "data//maps/LavaridgeSauna/scripts.pory"
 	case 15, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_57
-# 510 "data//maps/LavaridgeSauna/scripts.pory"
+# 512 "data//maps/LavaridgeSauna/scripts.pory"
 	case 16, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_58
-# 513 "data//maps/LavaridgeSauna/scripts.pory"
+# 515 "data//maps/LavaridgeSauna/scripts.pory"
 	case 17, LavaridgeSauna_EventScript_GiveAnotherDiggingMon_59
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_38:
-# 518 "data//maps/LavaridgeSauna/scripts.pory"
-	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
-# 519 "data//maps/LavaridgeSauna/scripts.pory"
-	playse SE_PIN
 # 520 "data//maps/LavaridgeSauna/scripts.pory"
-	waitse
+	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
 # 521 "data//maps/LavaridgeSauna/scripts.pory"
+	playse SE_PIN
+# 522 "data//maps/LavaridgeSauna/scripts.pory"
+	waitse
+# 523 "data//maps/LavaridgeSauna/scripts.pory"
 	msgbox LavaridgeSauna_EventScript_FindTunnelManiac_Text_21, MSGBOX_DEFAULT
-# 525 "data//maps/LavaridgeSauna/scripts.pory"
-	closemessage
-# 526 "data//maps/LavaridgeSauna/scripts.pory"
-	delay 60
 # 527 "data//maps/LavaridgeSauna/scripts.pory"
-	message LavaridgeSauna_EventScript_FindTunnelManiac_Text_22
-# 528 "data//maps/LavaridgeSauna/scripts.pory"
-	waitmessage
-# 529 "data//maps/LavaridgeSauna/scripts.pory"
-	delay 45
-# 530 "data//maps/LavaridgeSauna/scripts.pory"
 	closemessage
-# 531 "data//maps/LavaridgeSauna/scripts.pory"
+# 528 "data//maps/LavaridgeSauna/scripts.pory"
 	delay 60
+# 529 "data//maps/LavaridgeSauna/scripts.pory"
+	message LavaridgeSauna_EventScript_FindTunnelManiac_Text_22
+# 530 "data//maps/LavaridgeSauna/scripts.pory"
+	waitmessage
+# 531 "data//maps/LavaridgeSauna/scripts.pory"
+	delay 45
 # 532 "data//maps/LavaridgeSauna/scripts.pory"
+	closemessage
+# 533 "data//maps/LavaridgeSauna/scripts.pory"
+	delay 60
+# 534 "data//maps/LavaridgeSauna/scripts.pory"
 	msgbox LavaridgeSauna_EventScript_FindTunnelManiac_Text_23, MSGBOX_DEFAULT
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_4
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_42:
-# 466 "data//maps/LavaridgeSauna/scripts.pory"
-	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_5
-	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
-
-LavaridgeSauna_EventScript_GiveAnotherDiggingMon_43:
 # 468 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_5
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
-LavaridgeSauna_EventScript_GiveAnotherDiggingMon_44:
+LavaridgeSauna_EventScript_GiveAnotherDiggingMon_43:
 # 470 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_5
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
-LavaridgeSauna_EventScript_GiveAnotherDiggingMon_45:
+LavaridgeSauna_EventScript_GiveAnotherDiggingMon_44:
 # 472 "data//maps/LavaridgeSauna/scripts.pory"
+	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_5
+	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
+
+LavaridgeSauna_EventScript_GiveAnotherDiggingMon_45:
+# 474 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_6
-# 473 "data//maps/LavaridgeSauna/scripts.pory"
+# 475 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_3, LavaridgeSauna_EventScript_FindTunnelManiac_Text_7
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_46:
-# 475 "data//maps/LavaridgeSauna/scripts.pory"
+# 477 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_8
-# 476 "data//maps/LavaridgeSauna/scripts.pory"
+# 478 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_3, LavaridgeSauna_EventScript_FindTunnelManiac_Text_9
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_47:
-# 478 "data//maps/LavaridgeSauna/scripts.pory"
+# 480 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_10
-# 479 "data//maps/LavaridgeSauna/scripts.pory"
+# 481 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_3, LavaridgeSauna_EventScript_FindTunnelManiac_Text_11
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_48:
-# 481 "data//maps/LavaridgeSauna/scripts.pory"
+# 483 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_12
-# 482 "data//maps/LavaridgeSauna/scripts.pory"
+# 484 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_3, LavaridgeSauna_EventScript_FindTunnelManiac_Text_13
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_49:
-# 484 "data//maps/LavaridgeSauna/scripts.pory"
+# 486 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_14
-# 485 "data//maps/LavaridgeSauna/scripts.pory"
+# 487 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_3, LavaridgeSauna_EventScript_FindTunnelManiac_Text_15
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_50:
-# 487 "data//maps/LavaridgeSauna/scripts.pory"
+# 489 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_16
-# 488 "data//maps/LavaridgeSauna/scripts.pory"
+# 490 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_3, LavaridgeSauna_EventScript_FindTunnelManiac_Text_17
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_51:
-# 490 "data//maps/LavaridgeSauna/scripts.pory"
+# 492 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_18
-# 491 "data//maps/LavaridgeSauna/scripts.pory"
+# 493 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_3, LavaridgeSauna_EventScript_FindTunnelManiac_Text_19
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_52:
-# 493 "data//maps/LavaridgeSauna/scripts.pory"
+# 495 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_19
-# 494 "data//maps/LavaridgeSauna/scripts.pory"
+# 496 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_3, LavaridgeSauna_EventScript_FindTunnelManiac_Text_18
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_53:
-# 496 "data//maps/LavaridgeSauna/scripts.pory"
+# 498 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_17
-# 497 "data//maps/LavaridgeSauna/scripts.pory"
+# 499 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_3, LavaridgeSauna_EventScript_FindTunnelManiac_Text_16
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_54:
-# 499 "data//maps/LavaridgeSauna/scripts.pory"
+# 501 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_15
-# 500 "data//maps/LavaridgeSauna/scripts.pory"
+# 502 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_3, LavaridgeSauna_EventScript_FindTunnelManiac_Text_14
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_55:
-# 502 "data//maps/LavaridgeSauna/scripts.pory"
+# 504 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_13
-# 503 "data//maps/LavaridgeSauna/scripts.pory"
+# 505 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_3, LavaridgeSauna_EventScript_FindTunnelManiac_Text_12
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_56:
-# 505 "data//maps/LavaridgeSauna/scripts.pory"
+# 507 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_11
-# 506 "data//maps/LavaridgeSauna/scripts.pory"
+# 508 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_3, LavaridgeSauna_EventScript_FindTunnelManiac_Text_10
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_57:
-# 508 "data//maps/LavaridgeSauna/scripts.pory"
+# 510 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_9
-# 509 "data//maps/LavaridgeSauna/scripts.pory"
+# 511 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_3, LavaridgeSauna_EventScript_FindTunnelManiac_Text_8
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_58:
-# 511 "data//maps/LavaridgeSauna/scripts.pory"
+# 513 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_7
-# 512 "data//maps/LavaridgeSauna/scripts.pory"
+# 514 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_3, LavaridgeSauna_EventScript_FindTunnelManiac_Text_6
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_59:
-# 514 "data//maps/LavaridgeSauna/scripts.pory"
+# 516 "data//maps/LavaridgeSauna/scripts.pory"
 	bufferstring STR_VAR_2, LavaridgeSauna_EventScript_FindTunnelManiac_Text_20
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_35
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_60:
-# 541 "data//maps/LavaridgeSauna/scripts.pory"
+# 543 "data//maps/LavaridgeSauna/scripts.pory"
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon
 	goto LavaridgeSauna_EventScript_GiveAnotherDiggingMon_4
 
 
-# 570 "data//maps/LavaridgeSauna/scripts.pory"
-
-# 571 "data//maps/LavaridgeSauna/scripts.pory"
-
 # 572 "data//maps/LavaridgeSauna/scripts.pory"
-LavaridgeSauna_Text_RandomSaunaOldManDefeated1:
+
 # 573 "data//maps/LavaridgeSauna/scripts.pory"
-    .string "Look what you've done!\p"
+
 # 574 "data//maps/LavaridgeSauna/scripts.pory"
-    .string "All that commotion from your POKéMON\n"
+LavaridgeSauna_Text_RandomSaunaOldManDefeated1:
 # 575 "data//maps/LavaridgeSauna/scripts.pory"
-    .string "made the steam disperse!$"
+    .string "Look what you've done!\p"
 # 576 "data//maps/LavaridgeSauna/scripts.pory"
-
+    .string "All that commotion from your POKéMON\n"
 # 577 "data//maps/LavaridgeSauna/scripts.pory"
-LavaridgeSauna_Text_RandomSaunaOldManDefeated2:
+    .string "made the steam disperse!$"
 # 578 "data//maps/LavaridgeSauna/scripts.pory"
-    .string "Grrr…\p"
+
 # 579 "data//maps/LavaridgeSauna/scripts.pory"
-    .string "Let me relax in peace!$"
+LavaridgeSauna_Text_RandomSaunaOldManDefeated2:
 # 580 "data//maps/LavaridgeSauna/scripts.pory"
-
+    .string "Grrr…\p"
 # 581 "data//maps/LavaridgeSauna/scripts.pory"
-LavaridgeSauna_Text_RandomSaunaOldManDefeated3:
+    .string "Let me relax in peace!$"
 # 582 "data//maps/LavaridgeSauna/scripts.pory"
-    .string "Why are you in here causing a ruckus?!$"
+
 # 583 "data//maps/LavaridgeSauna/scripts.pory"
-
+LavaridgeSauna_Text_RandomSaunaOldManDefeated3:
 # 584 "data//maps/LavaridgeSauna/scripts.pory"
-LavaridgeSauna_Text_TunnelManiacDefeated:
+    .string "Why are you in here causing a ruckus?!$"
 # 585 "data//maps/LavaridgeSauna/scripts.pory"
-    .string "Just let me retire in peace!$"
+
 # 586 "data//maps/LavaridgeSauna/scripts.pory"
-
+LavaridgeSauna_Text_TunnelManiacDefeated:
 # 587 "data//maps/LavaridgeSauna/scripts.pory"
-LavaridgeSauna_Text_TunnelManiacTunnelDefeated:
+    .string "Just let me retire in peace!$"
 # 588 "data//maps/LavaridgeSauna/scripts.pory"
-    .string "Wait a second…\l"
-# 589 "data//maps/LavaridgeSauna/scripts.pory"
-    .string "Did you say something about a tunnel?$"
-# 590 "data//maps/LavaridgeSauna/scripts.pory"
 
+# 589 "data//maps/LavaridgeSauna/scripts.pory"
+LavaridgeSauna_Text_TunnelManiacTunnelDefeated:
+# 590 "data//maps/LavaridgeSauna/scripts.pory"
+    .string "Wait a second…\l"
 # 591 "data//maps/LavaridgeSauna/scripts.pory"
-LavaridgeSauna_Text_TunnelManiacMetDefeated:
+    .string "Did you say something about a tunnel?$"
 # 592 "data//maps/LavaridgeSauna/scripts.pory"
-    .string "Oh,\l"
+
 # 593 "data//maps/LavaridgeSauna/scripts.pory"
+LavaridgeSauna_Text_TunnelManiacMetDefeated:
+# 594 "data//maps/LavaridgeSauna/scripts.pory"
+    .string "Oh,\l"
+# 595 "data//maps/LavaridgeSauna/scripts.pory"
     .string "It's you again.$"
 
 LavaridgeSauna_OnResume_Text_0:
@@ -1462,7 +1466,7 @@ LavaridgeSauna_EventScript_FindTunnelManiac_Text_36:
 	.string "able to make some progress.$"
 
 LavaridgeSauna_EventScript_FindTunnelManiac_Text_37:
-# 398 "data//maps/LavaridgeSauna/scripts.pory"
+# 399 "data//maps/LavaridgeSauna/scripts.pory"
 	.string "Excuse me…\p"
 	.string "I've gotten several reports that you're\n"
 	.string "disturbing other guests.\p"
@@ -1470,7 +1474,7 @@ LavaridgeSauna_EventScript_FindTunnelManiac_Text_37:
 	.string "the sauna now.$"
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_Text_0:
-# 437 "data//maps/LavaridgeSauna/scripts.pory"
+# 439 "data//maps/LavaridgeSauna/scripts.pory"
 	.string "Hmm…\l"
 	.string "This is a digging POKéMON!\p"
 	.string "But once it's immersed in the tunnel\n"
@@ -1479,7 +1483,7 @@ LavaridgeSauna_EventScript_GiveAnotherDiggingMon_Text_0:
 	.string "to work on the LAVARBOR TUNNEL?$"
 
 LavaridgeSauna_EventScript_GiveAnotherDiggingMon_Text_1:
-# 536 "data//maps/LavaridgeSauna/scripts.pory"
+# 538 "data//maps/LavaridgeSauna/scripts.pory"
 	.string "Ah yes, it will be tough, but\n"
 	.string "{STR_VAR_1}'s help will surely speed\l"
 	.string "things up.\p"

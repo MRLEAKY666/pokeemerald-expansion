@@ -347,6 +347,7 @@ script LavaridgeSauna_EventScript_FindTunnelManiac{
             case 2:
                 trainerbattle_no_intro(TRAINER_RANDOM_SAUNA_OLD_MAN, LavaridgeSauna_Text_RandomSaunaOldManDefeated3)
         }
+        cleartrainerflag(TRAINER_RANDOM_SAUNA_OLD_MAN)
         addvar(VAR_NUM_OLD_MEN_BOTHERED, 1)
         delay(10)
         fadescreen(FADE_TO_BLACK)
@@ -404,6 +405,7 @@ script LavaridgeSauna_EventScript_FindTunnelManiac{
             delay(15)
             playse(SE_EXIT)
             warp(MAP_LAVARIDGE_TOWN, 10, 7)
+            waitstate
         }
     }
     applymovement(VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection)
