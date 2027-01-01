@@ -4,19 +4,24 @@ PlayersHouse_2F_EventScript_BlockStairsUntilClockIsSet::
 	setvar VAR_LITTLEROOT_INTRO_STATE, 5
 	return
 
-PlayersHouse_1F_EventScript_EnterHouseMovingIn::
-	applymovement VAR_0x8004, Common_Movement_FacePlayer
-	waitmovement 0
-	call_if_eq VAR_0x8005, MALE, PlayersHouse_1F_EventScript_MomFacePlayerMovingInMale
-	call_if_eq VAR_0x8005, FEMALE, PlayersHouse_1F_EventScript_MomFacePlayerMovingInFemale
-	msgbox PlayersHouse_1F_Text_MoversPokemonGoSetClock, MSGBOX_DEFAULT
+`
+
+script PlayersHouse_1F_EventScript_EnterHouseMovingIn{
+	applymovement(VAR_0x8004, Common_Movement_FacePlayer)
+	waitmovement(0)
+	call_if_eq(VAR_0x8005, MALE, PlayersHouse_1F_EventScript_MomFacePlayerMovingInMale)
+	call_if_eq(VAR_0x8005, FEMALE, PlayersHouse_1F_EventScript_MomFacePlayerMovingInFemale)
+	msgbox(PlayersHouse_1F_Text_MoversPokemonGoSetClock, MSGBOX_DEFAULT)
+	callnative(GeneratePlayerAndRivalStarters)
 	closemessage
-	setvar VAR_LITTLEROOT_INTRO_STATE, 4
-	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerWalkIn
-	applymovement VAR_0x8004, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	setvar(VAR_LITTLEROOT_INTRO_STATE, 4)
+	applymovement(LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerWalkIn)
+	applymovement(VAR_0x8004, Common_Movement_WalkInPlaceFasterUp)
+	waitmovement(0)
 	releaseall
-	end
+}
+
+raw`
 
 PlayersHouse_1F_EventScript_MomFacePlayerMovingInMale::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
@@ -138,56 +143,82 @@ PlayersHouse_1F_EventScript_SetWatchedBroadcast::
 	setvar VAR_LITTLEROOT_INTRO_STATE, 7
 	releaseall
 	end
+`
+script PlayersHouse_1F_EventScript_PetalburgGymReportMale{
+	applymovement(VAR_0x8005, Common_Movement_WalkInPlaceFasterRight)
+	waitmovement(0)
+	call(PlayersHouse_1F_EventScript_MomNoticeGymBroadcast)
+	applymovement(LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerApproachTVForGymMale)
+	waitmovement(0)
+	playbgm(MUS_ENCOUNTER_INTERVIEWER, FALSE)
+	msgbox(PlayersHouse_1F_Text_MaybeDadWillBeOn, MSGBOX_DEFAULT)
+	closemessage
+	applymovement(VAR_0x8005, PlayersHouse_1F_Movement_MomMakeRoomToSeeTVMale)
+	waitmovement(0)
+	applymovement(LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerMoveToTVMale)
+	waitmovement(0)
+	call(PlayersHouse_1F_EventScript_WatchGymBroadcast)
+	applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft)
+	waitmovement(0)
+	msgbox(PlayersHouse_1F_Text_ItsOverWeMissedHim, MSGBOX_DEFAULT)
+	bufferspeciesname(STR_VAR_1, VAR_STARTER_MON)
+	msgbox("Say, didn't DAD give you a POKéMON of\nyour own for the trip here?", MSGBOX_YESNO)
+	if(var(VAR_RESULT) == YES){
+		msgbox("Oh! A {STR_VAR_1}?\pWell, what did you name it?", MSGBOX_DEFAULT)
+	}
+	else{
+		msgbox("Don't lie to me you little freak!\pHe told me he gave you a {STR_VAR_1}!\pSo what did you name it?", MSGBOX_DEFAULT)
+	}
+	call(Common_EventScript_GetGiftMonPartySlot)
+	call(Common_EventScript_NameReceivedPartyMon)
+	msgbox(format("Well, that's an odd thing to name it, but okay…"), MSGBOX_DEFAULT)
+	setflag(FLAG_SYS_POKEMON_GET)
+	msgbox(PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor, MSGBOX_DEFAULT)
+	closemessage
+	setvar(VAR_TEMP_1, 1)
+	applymovement(VAR_0x8005, PlayersHouse_1F_Movement_MomReturnToSeatMale)
+	waitmovement(0)
+	goto(PlayersHouse_1F_EventScript_SetWatchedBroadcast)
+}
 
-PlayersHouse_1F_EventScript_PetalburgGymReportMale::
-	applymovement VAR_0x8005, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	call PlayersHouse_1F_EventScript_MomNoticeGymBroadcast
-	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerApproachTVForGymMale
-	waitmovement 0
-	playbgm MUS_ENCOUNTER_INTERVIEWER, FALSE
-	msgbox PlayersHouse_1F_Text_MaybeDadWillBeOn, MSGBOX_DEFAULT
+script PlayersHouse_1F_EventScript_PetalburgGymReportFemale{
+	applymovement(VAR_0x8005, Common_Movement_WalkInPlaceFasterLeft)
+	waitmovement(0)
+	call(PlayersHouse_1F_EventScript_MomNoticeGymBroadcast)
+	applymovement(LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerApproachTVForGymFemale)
+	waitmovement(0)
+	playbgm(MUS_ENCOUNTER_INTERVIEWER, FALSE)
+	msgbox(PlayersHouse_1F_Text_MaybeDadWillBeOn, MSGBOX_DEFAULT)
 	closemessage
-	applymovement VAR_0x8005, PlayersHouse_1F_Movement_MomMakeRoomToSeeTVMale
-	waitmovement 0
-	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerMoveToTVMale
-	waitmovement 0
-	call PlayersHouse_1F_EventScript_WatchGymBroadcast
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	msgbox PlayersHouse_1F_Text_ItsOverWeMissedHim, MSGBOX_DEFAULT
-	msgbox PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor, MSGBOX_DEFAULT
+	applymovement(VAR_0x8005, PlayersHouse_1F_Movement_MomMakeRoomToSeeTVFemale)
+	waitmovement(0)
+	applymovement(LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerMoveToTVFemale)
+	waitmovement(0)
+	call(PlayersHouse_1F_EventScript_WatchGymBroadcast)
+	applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight)
+	waitmovement(0)
+	msgbox(PlayersHouse_1F_Text_ItsOverWeMissedHim, MSGBOX_DEFAULT)
+	bufferspeciesname(STR_VAR_1, VAR_STARTER_MON)
+	msgbox("Say, didn't DAD give you a POKéMON of\nyour own for the trip here?", MSGBOX_YESNO)
+	if(var(VAR_RESULT) == YES){
+		msgbox(format("Oh! A {STR_VAR_1}?\pWell, what did you name it?"), MSGBOX_DEFAULT)
+	}
+	else{
+		msgbox(format("Don't lie to me you little freak!\pHe told me he gave you a {STR_VAR_1}!\pSo what did you name it?"), MSGBOX_DEFAULT)
+	}
+	call(Common_EventScript_GetGiftMonPartySlot)
+	call(Common_EventScript_NameReceivedPartyMon)
+	msgbox(format("Well, that's an odd thing to name it, but okay…"), MSGBOX_DEFAULT)
+	setflag(FLAG_SYS_POKEMON_GET)
+	msgbox(PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor, MSGBOX_DEFAULT)
 	closemessage
-	setvar VAR_TEMP_1, 1
-	applymovement VAR_0x8005, PlayersHouse_1F_Movement_MomReturnToSeatMale
-	waitmovement 0
-	goto PlayersHouse_1F_EventScript_SetWatchedBroadcast
-	end
+	setvar(VAR_TEMP_1, 1)
+	applymovement(VAR_0x8005, PlayersHouse_1F_Movement_MomReturnToSeatFemale)
+	waitmovement(0)
+	goto(PlayersHouse_1F_EventScript_SetWatchedBroadcast)
+}
 
-PlayersHouse_1F_EventScript_PetalburgGymReportFemale::
-	applymovement VAR_0x8005, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	call PlayersHouse_1F_EventScript_MomNoticeGymBroadcast
-	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerApproachTVForGymFemale
-	waitmovement 0
-	playbgm MUS_ENCOUNTER_INTERVIEWER, FALSE
-	msgbox PlayersHouse_1F_Text_MaybeDadWillBeOn, MSGBOX_DEFAULT
-	closemessage
-	applymovement VAR_0x8005, PlayersHouse_1F_Movement_MomMakeRoomToSeeTVFemale
-	waitmovement 0
-	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerMoveToTVFemale
-	waitmovement 0
-	call PlayersHouse_1F_EventScript_WatchGymBroadcast
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	msgbox PlayersHouse_1F_Text_ItsOverWeMissedHim, MSGBOX_DEFAULT
-	msgbox PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor, MSGBOX_DEFAULT
-	closemessage
-	setvar VAR_TEMP_1, 1
-	applymovement VAR_0x8005, PlayersHouse_1F_Movement_MomReturnToSeatFemale
-	waitmovement 0
-	goto PlayersHouse_1F_EventScript_SetWatchedBroadcast
-	end
+raw`
 
 PlayersHouse_1F_EventScript_MomNoticeGymBroadcast::
 	playse SE_PIN

@@ -24,6 +24,8 @@
 #include "constants/songs.h"
 #include "constants/rgb.h"
 
+#include "random.h"
+
 #define STARTER_MON_COUNT   3
 
 // Position of the sprite of the selected starter Pokémon
@@ -663,4 +665,610 @@ static void SpriteCB_StarterPokemon(struct Sprite *sprite)
         sprite->y -= 2;
     if (sprite->y < STARTER_PKMN_POS_Y)
         sprite->y += 2;
+}
+
+void GeneratePlayerAndRivalStarters(void){
+    if(Random() % 2){ // 50 percent for hoenn starter
+        switch (Random() % 3)
+        {
+        case 0:
+            VarSet(VAR_STARTER_MON, SPECIES_TREECKO);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TORCHIC);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_WHISMUR);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_BUDEW);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_FLETCHLING);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_GOOMY);
+                    break;
+			}
+            break;
+        case 1:
+            VarSet(VAR_STARTER_MON, SPECIES_TORCHIC);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_MUDKIP);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_ABRA);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_DRATINI);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TRAPINCH);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_FLETCHLING);
+                    break;
+			}
+            break;
+        case 2:
+            VarSet(VAR_STARTER_MON, SPECIES_MUDKIP);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TREECKO);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_POLIWAG);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_DRATINI);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_CHIKORITA);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_BUDEW);
+                    break;
+			}
+            break;
+        }
+    }
+    else{ // 50 percent for other
+        switch (Random() % 24)
+        {
+        case 0:
+            VarSet(VAR_STARTER_MON, SPECIES_PIPLUP);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TREECKO);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_POLIWAG);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_MAREEP);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SHINX);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_ELEKID);
+                    break;
+			}
+            break;
+        case 1:
+            VarSet(VAR_STARTER_MON, SPECIES_EEVEE);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TORCHIC);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_DRATINI);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_WHISMUR);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_DUSKULL);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_GOOMY);
+                    break;
+			}
+            break;
+        case 2:
+            VarSet(VAR_STARTER_MON, SPECIES_PICHU);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_MUDKIP);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_RHYHORN);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SWINUB);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_WHISMUR);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TRAPINCH);
+                    break;
+			}
+            break;
+        case 3:
+            VarSet(VAR_STARTER_MON, SPECIES_TOGEPI);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TORCHIC);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_RHYHORN);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_MAREEP);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SWINUB);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TRAPINCH);
+                    break;
+			}
+            break;
+        case 4:
+            VarSet(VAR_STARTER_MON, SPECIES_SNIVY);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TORCHIC);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_DRATINI);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_BUDEW);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_FLETCHLING);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_MAGBY);
+                    break;
+			}
+            break;
+        case 5:
+            VarSet(VAR_STARTER_MON, SPECIES_GOTHITA);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_RHYHORN);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_DRATINI);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_WHISMUR);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_DUSKULL);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_GOOMY);
+                    break;
+			}
+            break;
+        case 6:
+            VarSet(VAR_STARTER_MON, SPECIES_SOLOSIS);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_RHYHORN);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_DRATINI);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_WHISMUR);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_DUSKULL);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_GOOMY);
+                    break;
+			}
+            break;
+        case 7:
+            VarSet(VAR_STARTER_MON, SPECIES_AXEW);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_NIDORAN_F);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SWINUB);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_DUSKULL);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SPHEAL);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_GOOMY);
+                    break;
+			}
+            break;
+        case 8:
+            VarSet(VAR_STARTER_MON, SPECIES_GOOMY);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_MUDKIP);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_RHYHORN);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SWINUB);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TRAPINCH);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SPHEAL);
+                    break;
+			}
+            break;
+        case 9:
+            VarSet(VAR_STARTER_MON, SPECIES_ROWLET);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TORCHIC);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_NIDORAN_F);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_ABRA);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_RHYHORN);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_DUSKULL);
+                    break;
+			}
+            break;
+        case 10:
+            VarSet(VAR_STARTER_MON, SPECIES_APPLIN);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TORCHIC);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_NIDORAN_F);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_DRATINI);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SWINUB);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_FLETCHLING);
+                    break;
+			}
+            break;
+        case 11:
+            VarSet(VAR_STARTER_MON, SPECIES_MAGBY);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_MUDKIP);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_POLIWAG);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_RHYHORN);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_WHISMUR);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_ELEKID);
+                    break;
+			}
+            break;
+        case 12:
+            VarSet(VAR_STARTER_MON, SPECIES_ELEKID);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_NIDORAN_F);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_RHYHORN);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SWINUB);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TRAPINCH);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_MAGBY);
+                    break;
+			}
+            break;
+        case 13:
+            VarSet(VAR_STARTER_MON, SPECIES_SWINUB);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TORCHIC);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_MUDKIP);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_WHISMUR);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_DUSKULL);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SPHEAL);
+                    break;
+			}
+            break;
+        case 14:
+            VarSet(VAR_STARTER_MON, SPECIES_LARVITAR);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_MUDKIP);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_POLIWAG);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TRAPINCH);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SPHEAL);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_GOOMY);
+                    break;
+			}
+            break;
+        case 15:
+            VarSet(VAR_STARTER_MON, SPECIES_TURTWIG);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TORCHIC);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_BUDEW);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_FLETCHLING);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_MAGBY);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_GOOMY);
+                    break;
+			}
+            break;
+        case 16:
+            VarSet(VAR_STARTER_MON, SPECIES_CHARMANDER);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_MUDKIP);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_POLIWAG);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_RHYHORN);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TRAPINCH);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SPHEAL);
+                    break;
+			}
+            break;
+        case 17:
+            VarSet(VAR_STARTER_MON, SPECIES_BULBASAUR);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TORCHIC);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_NIDORAN_F);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_DRATINI);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SWINUB);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_FLETCHLING);
+                    break;
+			}
+            break;
+        case 18:
+            VarSet(VAR_STARTER_MON, SPECIES_SQUIRTLE);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TREECKO);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_CHIKORITA);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_MAREEP);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_BUDEW);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SHINX);
+                    break;
+			}
+            break;
+        case 19:
+            VarSet(VAR_STARTER_MON, SPECIES_OSHAWOTT);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TREECKO);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_CHIKORITA);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_MAREEP);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_BUDEW);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_ELEKID);
+                    break;
+			}
+            break;
+        case 20:
+            VarSet(VAR_STARTER_MON, SPECIES_CYNDAQUIL);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_MUDKIP);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_POLIWAG);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_RHYHORN);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_WHISMUR);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TRAPINCH);
+                    break;
+			}
+            break;
+        case 21:
+            VarSet(VAR_STARTER_MON, SPECIES_BUDEW);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TORCHIC);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_NIDORAN_F);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_DRATINI);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SWINUB);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_FLETCHLING);
+                    break;
+			}
+            break;
+        case 22:
+            VarSet(VAR_STARTER_MON, SPECIES_SPHEAL);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TREECKO);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_POLIWAG);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_WHISMUR);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SHINX);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_ELEKID);
+                    break;
+			}
+            break;
+        case 23:
+            VarSet(VAR_STARTER_MON, SPECIES_SHINX);
+            switch (Random() % 5) 
+            {
+				case 0:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_RHYHORN);
+                    break;
+				case 1:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_CHIKORITA);
+                    break;
+				case 2:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_SWINUB);
+                    break;
+				case 3:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_BUDEW);
+                    break;
+				case 4:
+					VarSet(VAR_RIVAL_STARTER, SPECIES_TRAPINCH);
+                    break;
+			}
+            break;
+        }
+    }
+    
+    u32 personality = GetMonPersonality(VarGet(VAR_STARTER_MON), MON_GENDER_RANDOM, NATURE_RANDOM, RANDOM_UNOWN_LETTER);
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], VarGet(VAR_STARTER_MON), 5, personality, OTID_STRUCT_PLAYER_ID);
+
+    enum PokeBall ball = BALL_LUXURY;
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_POKEBALL, &ball);
+
+    u32 hpIv = (Random() % 2) ? 31 : ((Random() % 16) + 15);
+    u32 atkIv = (Random() % 2) ? 31 : ((Random() % 16) + 15);
+    u32 defIv = (Random() % 2) ? 31 : ((Random() % 16) + 15);
+    u32 spAtkIv = (Random() % 2) ? 31 : ((Random() % 16) + 15);
+    u32 spDefIv = (Random() % 2) ? 31 : ((Random() % 16) + 15);
+    u32 SpdIv = (Random() % 2) ? 31 : ((Random() % 16) + 15);
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP_IV, &hpIv);
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_ATK_IV, &atkIv);
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_DEF_IV, &defIv);
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPEED_IV, &spAtkIv);
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPATK_IV, &spDefIv);
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPDEF_IV, &SpdIv);
+
+    CalculateMonStats(&gParties[B_TRAINER_PLAYER][0]);
+
+    GiveMonInitialMoveset(&gParties[B_TRAINER_PLAYER][0]);
+
+    bool32 isShiny = (RandomPercentage(RNG_NONE, 25)) ? TRUE : FALSE;
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_IS_SHINY, &isShiny);
 }

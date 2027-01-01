@@ -268,11 +268,13 @@ Route103_Text_MayRoute103Pokemon:
 	.string "on ROUTE 103 include…$"
 
 Route103_Text_MayLetsBattle:
-	.string "Oh, hi, {PLAYER}{KUN}!\p"
-	.string "That old geezer wanted us\n"
-	.string "to battle?\p"
-	.string "I'll give you a taste of what being\n"
-	.string "a TRAINER is like.$"
+	.string "Huh?\l"
+	.string "Oh you must be {PLAYER}{KUN}!\p"
+	.string "… … … … … … … … …\p"
+	.string "So that old geezer wants to see\n"
+	.string "me back at the lab?\p"
+	.string "Well you'll have to beat me in\n"
+	.string "a POKéMON battle first!$"
 
 Route103_Text_MayDefeated:
 	.string "Wow! That's great!\n"
@@ -293,12 +295,14 @@ Route103_Text_BrendanRoute103Pokemon:
 	.string "that one that live on ROUTE 103…$"
 
 Route103_Text_BrendanLetsBattle:
-	.string "Hey, it's {PLAYER}!\p"
-	.string "…Oh, you have some dumb POKéMON too?\p"
-	.string "Since we're here, how about a little\n"
-	.string "battle?\p"
+	.string "Hey!\l"
+	.string "… … … … … … … … …\p"
+	.string "So you're {PLAYER}, then…\p"
+	.string "And the old man already has you\n"
+	.string "running errands for him?\p"
+	.string "Well I'm not going to go that easy…\l"
 	.string "I'll teach you what being a TRAINER's\n"
-	.string "about!$"
+	.string "all about!$"
 
 Route103_Text_BrendanDefeated:
 	.string "Huh, {PLAYER}, you're not too shabby.$"

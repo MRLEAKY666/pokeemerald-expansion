@@ -97,6 +97,10 @@ LittlerootTown_MaysHouse_1F_EventScript_YoureNewNeighbor::
 	msgbox RivalsHouse_1F_Text_OhYoureTheNewNeighbor, MSGBOX_DEFAULT
 	setflag FLAG_MET_RIVAL_MOM
 	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 2
+	setvar VAR_LITTLEROOT_RIVAL_STATE, 3
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_POKE_BALL
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_BEDROOM
+	setvar VAR_LITTLEROOT_TOWN_STATE, 1
 	releaseall
 	end
 
@@ -318,9 +322,12 @@ LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs2:
 
 RivalsHouse_1F_Text_OhYoureTheNewNeighbor:
 	.string "Oh, you're the new neighbor?\p"
-	.string ". . . . . .\n"
-	.string ". . . . . .\p"
-	.string "Well just don't break anything!$"
+	.string "… … … … … …\n"
+	.string "… … … … … …\p"
+	.string "The professor isn't here right now.\p"
+	.string "You might try looking in the lab,\n"
+	.string "or the woods North of town.\p"
+	.string "But it's nice to meet you!$"
 
 RivalsHouse_1F_Text_LikeChildLikeFather:
 	.string "Like child, like father.\p"
@@ -336,7 +343,7 @@ RivalsHouse_1F_Text_TooBusyToNoticeVisit:
 	.string "to visit, {PLAYER}{KUN}.$"
 
 RivalsHouse_1F_Text_WentOutToRoute103:
-	.string "Oh, {RIVAL} went out to ROUTE 103\n"
+	.string "Our kid {RIVAL} went out to ROUTE 103\n"
 	.string "just a little while ago.\p"
 	.string "Like father, like child.\n"
 	.string "{RIVAL} can't stay quietly at home.$"

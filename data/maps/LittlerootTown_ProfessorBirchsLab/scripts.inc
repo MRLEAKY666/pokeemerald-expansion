@@ -238,70 +238,59 @@ LittlerootTown_ProfessorBirchsLab_EventScript_NicknameStarter::
 	goto LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival
 # 120 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	end
-# 121 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
-# 122 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival::
-# 123 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival, MSGBOX_YESNO
-# 124 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_RESULT, YES, LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival
 # 125 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival
+	msgbox LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival_Text_0, MSGBOX_YESNO
 # 126 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 127 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 128 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival::
-# 129 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou, MSGBOX_DEFAULT
-# 130 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	clearflag FLAG_HIDE_ROUTE_101_BOY
-# 131 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_BIRCH_LAB_STATE, 3
-# 132 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	releaseall
-# 133 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 134 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 135 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival::
-# 136 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay, MSGBOX_YESNO
-# 137 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	goto_if_eq VAR_RESULT, YES, LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival
-# 138 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 127 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival
+	return
+
+
+LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival::
+# 131 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival_Text_0, MSGBOX_DEFAULT
+# 132 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	clearflag FLAG_HIDE_ROUTE_101_BOY
+# 133 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	setvar VAR_BIRCH_LAB_STATE, 3
+# 134 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	releaseall
+	return
+
+
+LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival::
+# 138 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay, MSGBOX_YESNO
 # 139 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
+	goto_if_eq VAR_RESULT, YES, LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival
 # 140 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival
+	return
 
-# 141 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent::
-# 142 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	lockall
+
 # 143 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	applymovement LOCALID_PLAYER, LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForPokedex
-# 144 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitmovement 0
-# 145 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex
-# 146 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 147 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
+# 144 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 145 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent::
+# 146 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	lockall
+# 147 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	applymovement LOCALID_PLAYER, LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForPokedex
 # 148 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForPokedex:
+	waitmovement 0
 # 149 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_up
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex
 # 150 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_up
+	end
 # 151 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_up
+
 # 152 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_up
+LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForPokedex:
 # 153 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	walk_up
 # 154 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
@@ -309,33 +298,33 @@ LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForPokedex:
 # 155 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	walk_up
 # 156 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	step_end
+	walk_up
 # 157 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	walk_up
 # 158 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex::
+	walk_up
 # 159 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	lockall
+	walk_up
 # 160 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	delay 30
+	step_end
 # 161 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational, MSGBOX_DEFAULT
+
 # 162 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	closemessage
+LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex::
 # 163 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	applymovement LOCALID_BIRCHS_LAB_BIRCH, LittlerootTown_ProfessorBirchsLab_Movement_BirchRetrievePokedexes
+	lockall
 # 164 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitmovement 0
+	delay 30
 # 165 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	delay 20
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational, MSGBOX_DEFAULT
 # 166 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	playse SE_CLICK
+	closemessage
 # 167 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	delay 10
+	applymovement LOCALID_BIRCHS_LAB_BIRCH, LittlerootTown_ProfessorBirchsLab_Movement_BirchRetrievePokedexes
 # 168 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	playse SE_CLICK
+	waitmovement 0
 # 169 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	delay 10
+	delay 20
 # 170 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	playse SE_CLICK
 # 171 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
@@ -343,101 +332,101 @@ LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex::
 # 172 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	playse SE_CLICK
 # 173 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	delay 20
+	delay 10
 # 174 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	applymovement LOCALID_BIRCHS_LAB_RIVAL, Common_Movement_WalkInPlaceFasterRight
+	playse SE_CLICK
 # 175 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	delay 10
 # 176 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitmovement 0
+	playse SE_CLICK
 # 177 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	checkplayergender
-# 178 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayUpgradeComment
-# 179 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanUpgradeComment
-# 180 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	playse SE_PC_ON
-# 181 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitse
-# 182 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	delay 20
+# 178 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	applymovement LOCALID_BIRCHS_LAB_RIVAL, Common_Movement_WalkInPlaceFasterRight
+# 179 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+# 180 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	waitmovement 0
+# 181 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	checkplayergender
+# 182 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayUpgradeComment
 # 183 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	applymovement LOCALID_BIRCHS_LAB_BIRCH, LittlerootTown_ProfessorBirchsLab_Movement_BirchReturnPokedex
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanUpgradeComment
 # 184 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitmovement 0
+	playse SE_PC_ON
 # 185 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	applymovement LOCALID_BIRCHS_LAB_RIVAL, Common_Movement_WalkInPlaceFasterUp
+	waitse
 # 186 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	delay 20
 # 187 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_BIRCHS_LAB_BIRCH, LittlerootTown_ProfessorBirchsLab_Movement_BirchReturnPokedex
 # 188 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_OkayAllDone, MSGBOX_DEFAULT
+	waitmovement 0
 # 189 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	playfanfare MUS_OBTAIN_ITEM
+	applymovement LOCALID_BIRCHS_LAB_RIVAL, Common_Movement_WalkInPlaceFasterUp
 # 190 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	message LittlerootTown_ProfessorBirchsLab_Text_PokedexUpgradedToNational
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 # 191 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitmessage
+	waitmovement 0
 # 192 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitfanfare
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_OkayAllDone, MSGBOX_DEFAULT
 # 193 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setflag FLAG_SYS_NATIONAL_DEX
+	playfanfare MUS_OBTAIN_ITEM
 # 194 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	special EnableNationalPokedex
+	message LittlerootTown_ProfessorBirchsLab_Text_PokedexUpgradedToNational
 # 195 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting2, MSGBOX_DEFAULT
+	waitmessage
 # 196 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	closemessage
+	waitfanfare
 # 197 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
+	setflag FLAG_SYS_NATIONAL_DEX
 # 198 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_RIVAL
+	special EnableNationalPokedex
 # 199 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting2, MSGBOX_DEFAULT
 # 200 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_SCOTT_BF_CALL_STEP_COUNTER, 0
+	closemessage
 # 201 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setflag FLAG_SCOTT_CALL_BATTLE_FRONTIER
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
 # 202 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	releaseall
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_RIVAL
 # 203 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
+	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2
 # 204 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	setvar VAR_SCOTT_BF_CALL_STEP_COUNTER, 0
 # 205 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_MayUpgradeComment::
+	setflag FLAG_SCOTT_CALL_BATTLE_FRONTIER
 # 206 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayUpgradeSoCool, MSGBOX_DEFAULT
+	releaseall
 # 207 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	closemessage
+	end
 # 208 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	return
+
 # 209 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+LittlerootTown_ProfessorBirchsLab_EventScript_MayUpgradeComment::
 # 210 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_BrendanUpgradeComment::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayUpgradeSoCool, MSGBOX_DEFAULT
 # 211 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanYouCanThankMe, MSGBOX_DEFAULT
-# 212 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	closemessage
-# 213 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 212 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	return
-# 214 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 213 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
+# 214 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanUpgradeComment::
 # 215 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Movement_BirchRetrievePokedexes:
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanYouCanThankMe, MSGBOX_DEFAULT
 # 216 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_left
+	closemessage
 # 217 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_in_place_faster_down
+	return
 # 218 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	delay_16
+
 # 219 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	delay_16
+LittlerootTown_ProfessorBirchsLab_Movement_BirchRetrievePokedexes:
 # 220 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_right
+	walk_left
 # 221 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	walk_in_place_faster_down
 # 222 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
@@ -447,77 +436,77 @@ LittlerootTown_ProfessorBirchsLab_Movement_BirchRetrievePokedexes:
 # 224 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	walk_right
 # 225 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_down
-# 226 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_down
-# 227 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_down
-# 228 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_down
-# 229 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_right
-# 230 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_right
-# 231 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_right
-# 232 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_in_place_faster_up
-# 233 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	step_end
-# 234 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 235 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Movement_BirchReturnPokedex:
-# 236 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_left
-# 237 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_left
-# 238 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_left
-# 239 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_up
-# 240 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_up
-# 241 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_up
-# 242 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_up
-# 243 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_left
-# 244 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	walk_in_place_faster_down
-# 245 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 226 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	delay_16
+# 227 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	delay_16
+# 228 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	walk_right
+# 229 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	walk_down
+# 230 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	walk_down
+# 231 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	walk_down
+# 232 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	walk_down
+# 233 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	walk_right
+# 234 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	walk_right
+# 235 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	walk_right
+# 236 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	walk_in_place_faster_up
+# 237 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	step_end
+# 238 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 239 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_Movement_BirchReturnPokedex:
+# 240 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	walk_left
+# 241 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	walk_left
+# 242 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	walk_left
+# 243 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	walk_up
+# 244 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	walk_up
+# 245 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	walk_up
 # 246 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	walk_up
 # 247 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_ChooseJohtoStarter::
+	walk_left
 # 248 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	lockall
+	walk_in_place_faster_down
 # 249 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	applymovement LOCALID_PLAYER, LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForJohtoStarter
+	step_end
 # 250 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitmovement 0
-# 251 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_CompletedDexChoosePokemon, MSGBOX_DEFAULT
-# 252 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5
-# 253 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	releaseall
-# 254 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 255 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
+# 251 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_ChooseJohtoStarter::
+# 252 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	lockall
+# 253 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	applymovement LOCALID_PLAYER, LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForJohtoStarter
+# 254 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	waitmovement 0
+# 255 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_CompletedDexChoosePokemon, MSGBOX_DEFAULT
 # 256 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForJohtoStarter:
+	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5
 # 257 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_up
+	releaseall
 # 258 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_up
+	end
 # 259 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_up
+
 # 260 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_up
+LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForJohtoStarter:
 # 261 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	walk_up
 # 262 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
@@ -525,1521 +514,1543 @@ LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForJohtoStarter:
 # 263 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	walk_up
 # 264 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	step_end
+	walk_up
 # 265 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	walk_up
 # 266 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_Aide::
+	walk_up
 # 267 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	lock
+	walk_up
 # 268 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	faceplayer
+	step_end
 # 269 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_ge VAR_BIRCH_LAB_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter
+
 # 270 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_set FLAG_BIRCH_AIDE_MET, LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet
+LittlerootTown_ProfessorBirchsLab_EventScript_Aide::
 # 271 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork, MSGBOX_DEFAULT
+	lock
 # 272 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setflag FLAG_BIRCH_AIDE_MET
+	faceplayer
 # 273 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	release
+	goto_if_ge VAR_BIRCH_LAB_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter
 # 274 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
+	goto_if_set FLAG_BIRCH_AIDE_MET, LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet
 # 275 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork, MSGBOX_DEFAULT
 # 276 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet::
+	setflag FLAG_BIRCH_AIDE_MET
 # 277 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchIsntOneForDeskWork, MSGBOX_DEFAULT
+	release
 # 278 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	release
+	end
 # 279 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
+
 # 280 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet::
 # 281 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchIsntOneForDeskWork, MSGBOX_DEFAULT
 # 282 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo, MSGBOX_DEFAULT
-# 283 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	release
-# 284 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 283 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	end
-# 285 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 284 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
+# 285 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter::
 # 286 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_Cyndaquil::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo, MSGBOX_DEFAULT
 # 287 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	release
 # 288 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter
+	end
 # 289 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterRight
+
 # 290 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitmovement 0
+LittlerootTown_ProfessorBirchsLab_EventScript_Cyndaquil::
 # 291 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	showmonpic SPECIES_CYNDAQUIL, 10, 3
+	release
 # 292 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_YoullTakeCyndaquil, MSGBOX_YESNO
+	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter
 # 293 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_TakeYourTime
+	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterRight
 # 294 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto LittlerootTown_ProfessorBirchsLab_EventScript_GiveCyndaquil
+	waitmovement 0
 # 295 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
+	showmonpic SPECIES_CYNDAQUIL, 10, 3
 # 296 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_YoullTakeCyndaquil, MSGBOX_YESNO
 # 297 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_Totodile::
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_TakeYourTime
 # 298 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	release
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_GiveCyndaquil
 # 299 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter
+	end
 # 300 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterRight
+
 # 301 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitmovement 0
+LittlerootTown_ProfessorBirchsLab_EventScript_Totodile::
 # 302 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	showmonpic SPECIES_TOTODILE, 10, 3
+	release
 # 303 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_YoullTakeTotodile, MSGBOX_YESNO
-# 304 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_TakeYourTime
-# 305 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto LittlerootTown_ProfessorBirchsLab_EventScript_GiveTotodile
-# 306 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 307 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 308 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_Chikorita::
-# 309 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	release
-# 310 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter
-# 311 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 304 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterRight
-# 312 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 305 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	waitmovement 0
-# 313 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	showmonpic SPECIES_CHIKORITA, 10, 3
-# 314 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_YoullTakeChikorita, MSGBOX_YESNO
-# 315 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 306 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	showmonpic SPECIES_TOTODILE, 10, 3
+# 307 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_YoullTakeTotodile, MSGBOX_YESNO
+# 308 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_TakeYourTime
+# 309 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_GiveTotodile
+# 310 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
+# 311 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 312 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_Chikorita::
+# 313 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	release
+# 314 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter
+# 315 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterRight
 # 316 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto LittlerootTown_ProfessorBirchsLab_EventScript_GiveChikorita
+	waitmovement 0
 # 317 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
+	showmonpic SPECIES_CHIKORITA, 10, 3
 # 318 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_YoullTakeChikorita, MSGBOX_YESNO
 # 319 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter::
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_TakeYourTime
 # 320 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BetterLeaveOthersAlone, MSGBOX_DEFAULT
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_GiveChikorita
 # 321 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	releaseall
+	end
 # 322 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
+
 # 323 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter::
 # 324 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_TakeYourTime::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BetterLeaveOthersAlone, MSGBOX_DEFAULT
 # 325 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	hidemonpic
+	releaseall
 # 326 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_TakeYourTimeAllInvaluable, MSGBOX_DEFAULT
+	end
 # 327 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	releaseall
+
 # 328 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
+LittlerootTown_ProfessorBirchsLab_EventScript_TakeYourTime::
 # 329 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	hidemonpic
 # 330 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_GiveCyndaquil::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_TakeYourTimeAllInvaluable, MSGBOX_DEFAULT
 # 331 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	bufferspeciesname STR_VAR_1, SPECIES_CYNDAQUIL
+	releaseall
 # 332 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_CYNDAQUIL
+	end
 # 333 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	givemon SPECIES_CYNDAQUIL, 5
+
 # 334 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, LittlerootTown_ProfessorBirchsLab_EventScript_SendCyndaquilToParty
+LittlerootTown_ProfessorBirchsLab_EventScript_GiveCyndaquil::
 # 335 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, LittlerootTown_ProfessorBirchsLab_EventScript_SendCyndaquilToPC
+	bufferspeciesname STR_VAR_1, SPECIES_CYNDAQUIL
 # 336 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	hidemonpic
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_CYNDAQUIL
 # 337 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto Common_EventScript_NoMoreRoomForPokemon
+	givemon SPECIES_CYNDAQUIL, 5
 # 338 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, LittlerootTown_ProfessorBirchsLab_EventScript_SendCyndaquilToParty
 # 339 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, LittlerootTown_ProfessorBirchsLab_EventScript_SendCyndaquilToPC
 # 340 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_SendCyndaquilToParty::
+	hidemonpic
 # 341 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter
+	goto Common_EventScript_NoMoreRoomForPokemon
 # 342 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	removeobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
+	end
 # 343 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+
 # 344 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedCyndaquil
+LittlerootTown_ProfessorBirchsLab_EventScript_SendCyndaquilToParty::
 # 345 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call Common_EventScript_GetGiftMonPartySlot
+	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter
 # 346 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call Common_EventScript_NameReceivedPartyMon
-# 347 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedCyndaquil
-# 348 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 349 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 350 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_SendCyndaquilToPC::
-# 351 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter
-# 352 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	removeobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
-# 353 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 347 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
-# 354 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_CyndaquilTransferredToPC
-# 355 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call Common_EventScript_NameReceivedBoxMon
-# 356 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto LittlerootTown_ProfessorBirchsLab_EventScript_CyndaquilTransferredToPC
-# 357 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 358 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 359 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_CyndaquilTransferredToPC::
-# 360 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call Common_EventScript_TransferredToPC
-# 361 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 348 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedCyndaquil
+# 349 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call Common_EventScript_GetGiftMonPartySlot
+# 350 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call Common_EventScript_NameReceivedPartyMon
+# 351 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedCyndaquil
+# 352 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
+# 353 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 354 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_SendCyndaquilToPC::
+# 355 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter
+# 356 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	removeobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
+# 357 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+# 358 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_CyndaquilTransferredToPC
+# 359 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call Common_EventScript_NameReceivedBoxMon
+# 360 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_CyndaquilTransferredToPC
+# 361 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
 # 362 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
+
 # 363 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+LittlerootTown_ProfessorBirchsLab_EventScript_CyndaquilTransferredToPC::
 # 364 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedCyndaquil::
+	call Common_EventScript_TransferredToPC
 # 365 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	hidemonpic
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedCyndaquil
 # 366 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting, MSGBOX_DEFAULT
+	end
 # 367 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6
+
 # 368 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	releaseall
+LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedCyndaquil::
 # 369 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
+	hidemonpic
 # 370 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting, MSGBOX_DEFAULT
 # 371 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_GiveTotodile::
+	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6
 # 372 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	bufferspeciesname STR_VAR_1, SPECIES_TOTODILE
+	releaseall
 # 373 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TOTODILE
+	end
 # 374 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	givemon SPECIES_TOTODILE, 5
+
 # 375 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, LittlerootTown_ProfessorBirchsLab_EventScript_SendTotodileToParty
+LittlerootTown_ProfessorBirchsLab_EventScript_GiveTotodile::
 # 376 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, LittlerootTown_ProfessorBirchsLab_EventScript_SendTotodileToPC
+	bufferspeciesname STR_VAR_1, SPECIES_TOTODILE
 # 377 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	hidemonpic
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TOTODILE
 # 378 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto Common_EventScript_NoMoreRoomForPokemon
+	givemon SPECIES_TOTODILE, 5
 # 379 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, LittlerootTown_ProfessorBirchsLab_EventScript_SendTotodileToParty
 # 380 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, LittlerootTown_ProfessorBirchsLab_EventScript_SendTotodileToPC
 # 381 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_SendTotodileToParty::
+	hidemonpic
 # 382 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter
-# 383 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	removeobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
-# 384 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
-# 385 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedTotodile
-# 386 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call Common_EventScript_GetGiftMonPartySlot
-# 387 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call Common_EventScript_NameReceivedPartyMon
-# 388 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedTotodile
-# 389 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 390 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 391 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_SendTotodileToPC::
-# 392 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter
-# 393 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	removeobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
-# 394 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
-# 395 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_TotodileTransferredToPC
-# 396 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call Common_EventScript_NameReceivedBoxMon
-# 397 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto LittlerootTown_ProfessorBirchsLab_EventScript_TotodileTransferredToPC
-# 398 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 399 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 400 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_TotodileTransferredToPC::
-# 401 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call Common_EventScript_TransferredToPC
-# 402 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedTotodile
-# 403 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 404 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 405 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedTotodile::
-# 406 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	hidemonpic
-# 407 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting, MSGBOX_DEFAULT
-# 408 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6
-# 409 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	releaseall
-# 410 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 411 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 412 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_GiveChikorita::
-# 413 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	bufferspeciesname STR_VAR_1, SPECIES_CHIKORITA
-# 414 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_CHIKORITA
-# 415 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	givemon SPECIES_CHIKORITA, 5
-# 416 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, LittlerootTown_ProfessorBirchsLab_EventScript_SendChikoritaToParty
-# 417 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, LittlerootTown_ProfessorBirchsLab_EventScript_SendChikoritaToPC
-# 418 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	hidemonpic
-# 419 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	goto Common_EventScript_NoMoreRoomForPokemon
-# 420 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 383 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	end
-# 421 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 384 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
-# 422 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_SendChikoritaToParty::
-# 423 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 385 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_SendTotodileToParty::
+# 386 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter
-# 424 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	removeobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
-# 425 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 387 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	removeobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
+# 388 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
-# 426 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedChikorita
-# 427 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 389 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedTotodile
+# 390 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	call Common_EventScript_GetGiftMonPartySlot
-# 428 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 391 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	call Common_EventScript_NameReceivedPartyMon
-# 429 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedChikorita
-# 430 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 392 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedTotodile
+# 393 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	end
-# 431 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 394 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
-# 432 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_SendChikoritaToPC::
-# 433 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 395 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_SendTotodileToPC::
+# 396 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter
-# 434 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	removeobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
-# 435 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 397 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	removeobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
+# 398 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
-# 436 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_ChikoritaTransferredToPC
-# 437 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 399 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_TotodileTransferredToPC
+# 400 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	call Common_EventScript_NameReceivedBoxMon
-# 438 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto LittlerootTown_ProfessorBirchsLab_EventScript_ChikoritaTransferredToPC
-# 439 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 401 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_TotodileTransferredToPC
+# 402 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	end
-# 440 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 403 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
-# 441 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_ChikoritaTransferredToPC::
-# 442 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 404 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_TotodileTransferredToPC::
+# 405 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	call Common_EventScript_TransferredToPC
-# 443 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedChikorita
-# 444 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 406 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedTotodile
+# 407 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	end
-# 445 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 408 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
-# 446 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedChikorita::
-# 447 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 409 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedTotodile::
+# 410 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	hidemonpic
-# 448 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 411 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting, MSGBOX_DEFAULT
-# 449 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 412 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6
+# 413 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	releaseall
+# 414 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
+# 415 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 416 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_GiveChikorita::
+# 417 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	bufferspeciesname STR_VAR_1, SPECIES_CHIKORITA
+# 418 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_CHIKORITA
+# 419 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	givemon SPECIES_CHIKORITA, 5
+# 420 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, LittlerootTown_ProfessorBirchsLab_EventScript_SendChikoritaToParty
+# 421 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, LittlerootTown_ProfessorBirchsLab_EventScript_SendChikoritaToPC
+# 422 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	hidemonpic
+# 423 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto Common_EventScript_NoMoreRoomForPokemon
+# 424 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
+# 425 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 426 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_SendChikoritaToParty::
+# 427 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter
+# 428 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	removeobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
+# 429 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+# 430 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedChikorita
+# 431 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call Common_EventScript_GetGiftMonPartySlot
+# 432 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call Common_EventScript_NameReceivedPartyMon
+# 433 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedChikorita
+# 434 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
+# 435 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 436 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_SendChikoritaToPC::
+# 437 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter
+# 438 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	removeobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
+# 439 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+# 440 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_ChikoritaTransferredToPC
+# 441 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call Common_EventScript_NameReceivedBoxMon
+# 442 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ChikoritaTransferredToPC
+# 443 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
+# 444 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 445 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_ChikoritaTransferredToPC::
+# 446 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call Common_EventScript_TransferredToPC
+# 447 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedChikorita
+# 448 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
+# 449 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
 # 450 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	releaseall
+LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedChikorita::
 # 451 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
+	hidemonpic
 # 452 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting, MSGBOX_DEFAULT
 # 453 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter::
+	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6
 # 454 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	playfanfare MUS_OBTAIN_ITEM
-# 455 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	message LittlerootTown_ProfessorBirchsLab_Text_ReceivedJohtoStarter
-# 456 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitmessage
-# 457 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitfanfare
-# 458 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	return
-# 459 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 460 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_Birch::
-# 461 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	lock
-# 462 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	faceplayer
-# 463 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_CanHaveAnyOneOfRarePokemon
-# 464 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GrassyPatchWaiting
-# 465 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_unset FLAG_HAS_MATCH_CALL, LittlerootTown_ProfessorBirchsLab_EventScript_TryRatePokedexOrRegister
-# 466 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_unset FLAG_ENABLE_PROF_BIRCH_MATCH_CALL, EventScript_RegisterProfBirch
-# 467 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto LittlerootTown_ProfessorBirchsLab_EventScript_TryRatePokedexOrRegister
-# 468 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 469 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 470 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_CanHaveAnyOneOfRarePokemon::
-# 471 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_CanHaveAnyOneOfRarePokemon, MSGBOX_DEFAULT
-# 472 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	release
-# 473 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 474 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 475 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_GrassyPatchWaiting::
-# 476 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting2, MSGBOX_DEFAULT
-# 477 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	release
-# 478 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 479 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 480 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_TryRatePokedexOrRegister::
-# 481 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_unset FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_UNKNOWN_0x380, ProfBirch_EventScript_RatePokedexOrRegister
-# 482 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3, ProfBirch_EventScript_RatePokedexOrRegister
-# 483 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, ProfBirch_EventScript_RatePokedexOrRegister
-# 484 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_BIRCH_LAB_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_PokemonAwait
-# 485 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome, MSGBOX_DEFAULT
-# 486 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	release
-# 487 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 488 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 489 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-EventScript_RegisterProfBirch::
-# 490 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox MatchCall_Text_BirchRegisterCall, MSGBOX_DEFAULT
-# 491 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	closemessage
-# 492 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	delay 30
-# 493 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	playfanfare MUS_REGISTER_MATCH_CALL
-# 494 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox MatchCall_Text_RegisteredBirch, MSGBOX_DEFAULT
-# 495 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitfanfare
-# 496 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	closemessage
-# 497 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	delay 30
-# 498 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setflag FLAG_ENABLE_PROF_BIRCH_MATCH_CALL
-# 499 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_REGISTER_BIRCH_STATE, 2
-# 500 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	release
-# 501 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 502 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 503 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex::
-# 504 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex, MSGBOX_DEFAULT
-# 505 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex
-# 506 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex, MSGBOX_DEFAULT
-# 507 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	closemessage
-# 508 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	applymovement LOCALID_BIRCHS_LAB_RIVAL, LittlerootTown_ProfessorBirchsLab_Movement_RivalApproachPlayer
-# 509 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitmovement 0
-# 510 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-# 511 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitmovement 0
-# 512 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	checkplayergender
-# 513 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayGivePokeBalls
-# 514 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanGivePokeBalls
-# 515 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_BIRCH_LAB_STATE, 5
-# 516 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setflag FLAG_ADVENTURE_STARTED
-# 517 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_OLDALE_TOWN_STATE, 1
-# 518 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_LITTLEROOT_RIVAL_STATE, 4
-# 519 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_LITTLEROOT_TOWN_STATE, 3
-# 520 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	releaseall
-# 521 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 455 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	end
-# 522 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 456 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
-# 523 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_MayGivePokeBalls::
-# 524 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese, MSGBOX_DEFAULT
-# 525 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	giveitem ITEM_POKE_BALL, 5
-# 526 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call_if_eq VAR_RESULT, FALSE, LittlerootTown_ProfessorBirchsLab_EventScript_MayNoRoomForPokeBalls
-# 527 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls, MSGBOX_DEFAULT
-# 528 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_RESULT, 0
-# 529 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	return
-# 530 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 531 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_BrendanGivePokeBalls::
-# 532 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese, MSGBOX_DEFAULT
-# 533 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	giveitem ITEM_POKE_BALL, 5
-# 534 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call_if_eq VAR_RESULT, FALSE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanNoRoomForPokeBalls
-# 535 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls, MSGBOX_DEFAULT
-# 536 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_RESULT, 1
-# 537 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	return
-# 538 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 539 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex::
-# 540 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 457 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter::
+# 458 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
-# 541 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	message LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex
-# 542 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 459 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	message LittlerootTown_ProfessorBirchsLab_Text_ReceivedJohtoStarter
+# 460 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	waitmessage
+# 461 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	waitfanfare
-# 543 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setflag FLAG_SYS_POKEDEX_GET
-# 544 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	special SetUnlockedPokedexFlags
-# 545 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
-# 546 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setvar VAR_CABLE_CLUB_TUTORIAL_STATE, 1
-# 547 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	setflag FLAG_SYS_NATIONAL_DEX
-# 548 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	special EnableNationalPokedex
-# 549 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 462 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	return
-# 550 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 463 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
-# 551 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_PokemonAwait::
-# 552 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait, MSGBOX_DEFAULT
-# 553 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	release
-# 554 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 464 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_Birch::
+# 465 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	lock
+# 466 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	faceplayer
+# 467 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_CanHaveAnyOneOfRarePokemon
+# 468 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GrassyPatchWaiting
+# 469 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_unset FLAG_HAS_MATCH_CALL, LittlerootTown_ProfessorBirchsLab_EventScript_TryRatePokedexOrRegister
+# 470 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_unset FLAG_ENABLE_PROF_BIRCH_MATCH_CALL, EventScript_RegisterProfBirch
+# 471 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_TryRatePokedexOrRegister
+# 472 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	end
-# 555 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 473 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
-# 556 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_MayNoRoomForPokeBalls::
-# 557 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_OhYourBagsFull, MSGBOX_DEFAULT
-# 558 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 474 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_CanHaveAnyOneOfRarePokemon::
+# 475 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_CanHaveAnyOneOfRarePokemon, MSGBOX_DEFAULT
+# 476 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	release
+# 477 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
+# 478 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 479 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_GrassyPatchWaiting::
+# 480 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting2, MSGBOX_DEFAULT
+# 481 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	release
+# 482 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
+# 483 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 484 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_TryRatePokedexOrRegister::
+# 485 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_unset FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_UNKNOWN_0x380, ProfBirch_EventScript_RatePokedexOrRegister
+# 486 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3, ProfBirch_EventScript_RatePokedexOrRegister
+# 487 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, ProfBirch_EventScript_RatePokedexOrRegister
+# 488 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_eq VAR_BIRCH_LAB_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_PokemonAwait
+# 489 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome, MSGBOX_DEFAULT
+# 490 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	release
+# 491 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
+# 492 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 493 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+EventScript_RegisterProfBirch::
+# 494 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox MatchCall_Text_BirchRegisterCall, MSGBOX_DEFAULT
+# 495 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	closemessage
+# 496 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	delay 30
+# 497 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	playfanfare MUS_REGISTER_MATCH_CALL
+# 498 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox MatchCall_Text_RegisteredBirch, MSGBOX_DEFAULT
+# 499 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	waitfanfare
+# 500 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	closemessage
+# 501 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	delay 30
+# 502 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	setflag FLAG_ENABLE_PROF_BIRCH_MATCH_CALL
+# 503 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	setvar VAR_REGISTER_BIRCH_STATE, 2
+# 504 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	release
+# 505 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
+# 506 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 507 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex::
+# 508 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex, MSGBOX_DEFAULT
+# 509 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex
+# 510 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex, MSGBOX_DEFAULT
+# 511 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	closemessage
+# 512 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	applymovement LOCALID_BIRCHS_LAB_RIVAL, LittlerootTown_ProfessorBirchsLab_Movement_RivalApproachPlayer
+# 513 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	waitmovement 0
+# 514 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+# 515 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	waitmovement 0
+# 516 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	checkplayergender
+# 517 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayGivePokeBalls
+# 518 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanGivePokeBalls
+# 519 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	setvar VAR_BIRCH_LAB_STATE, 5
+# 520 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	setflag FLAG_ADVENTURE_STARTED
+# 521 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	setvar VAR_OLDALE_TOWN_STATE, 1
+# 522 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	setvar VAR_LITTLEROOT_RIVAL_STATE, 4
+# 523 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	setvar VAR_LITTLEROOT_TOWN_STATE, 3
+# 524 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	releaseall
+# 525 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
+# 526 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 527 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_MayGivePokeBalls::
+# 528 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese, MSGBOX_DEFAULT
+# 529 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	giveitem ITEM_POKE_BALL, 5
+# 530 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call_if_eq VAR_RESULT, FALSE, LittlerootTown_ProfessorBirchsLab_EventScript_MayNoRoomForPokeBalls
+# 531 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls, MSGBOX_DEFAULT
+# 532 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	setvar VAR_RESULT, 0
+# 533 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	return
+# 534 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 535 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanGivePokeBalls::
+# 536 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese, MSGBOX_DEFAULT
+# 537 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	giveitem ITEM_POKE_BALL, 5
+# 538 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call_if_eq VAR_RESULT, FALSE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanNoRoomForPokeBalls
+# 539 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls, MSGBOX_DEFAULT
+# 540 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	setvar VAR_RESULT, 1
+# 541 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	return
+# 542 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 543 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex::
+# 544 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	playfanfare MUS_OBTAIN_ITEM
+# 545 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	message LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex
+# 546 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	waitfanfare
+# 547 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	setflag FLAG_SYS_POKEDEX_GET
+# 548 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	special SetUnlockedPokedexFlags
+# 549 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
+# 550 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	setvar VAR_CABLE_CLUB_TUTORIAL_STATE, 1
+# 551 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	setflag FLAG_SYS_NATIONAL_DEX
+# 552 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	special EnableNationalPokedex
+# 553 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	return
+# 554 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 555 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_PokemonAwait::
+# 556 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait, MSGBOX_DEFAULT
+# 557 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	release
+# 558 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
 # 559 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 560 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_BrendanNoRoomForPokeBalls::
+LittlerootTown_ProfessorBirchsLab_EventScript_MayNoRoomForPokeBalls::
 # 561 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_HeyYourBagsFull, MSGBOX_DEFAULT
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_OhYourBagsFull, MSGBOX_DEFAULT
 # 562 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	return
 # 563 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 564 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Movement_RivalApproachPlayer:
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanNoRoomForPokeBalls::
 # 565 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_down
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_HeyYourBagsFull, MSGBOX_DEFAULT
 # 566 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_in_place_faster_left
+	return
 # 567 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	step_end
-# 568 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
+# 568 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_Movement_RivalApproachPlayer:
 # 569 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_Machine::
+	walk_down
 # 570 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_SeriousLookingMachine, MSGBOX_SIGN
+	walk_in_place_faster_left
 # 571 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
+	step_end
 # 572 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 573 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_Rival::
+LittlerootTown_ProfessorBirchsLab_EventScript_Machine::
 # 574 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	lock
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_SeriousLookingMachine, MSGBOX_SIGN
 # 575 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	faceplayer
-# 576 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_RivalFuturePlans
-# 577 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_RivalHaveYouGoneToBattleFrontier
-# 578 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_RivalTakeBreakFromFieldwork
-# 579 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	checkplayergender
-# 580 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayWhereShouldIGoNext
-# 581 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanWhereShouldIGoNext
-# 582 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	release
-# 583 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	end
-# 584 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 576 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
+# 577 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_Rival::
+# 578 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	lock
+# 579 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	faceplayer
+# 580 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_RivalFuturePlans
+# 581 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_RivalHaveYouGoneToBattleFrontier
+# 582 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_RivalTakeBreakFromFieldwork
+# 583 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	checkplayergender
+# 584 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayWhereShouldIGoNext
 # 585 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_MayWhereShouldIGoNext::
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanWhereShouldIGoNext
 # 586 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext, MSGBOX_DEFAULT
+	release
 # 587 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	return
+	end
 # 588 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 589 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_BrendanWhereShouldIGoNext::
+LittlerootTown_ProfessorBirchsLab_EventScript_MayWhereShouldIGoNext::
 # 590 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanWhereShouldIGoNext, MSGBOX_DEFAULT
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext, MSGBOX_DEFAULT
 # 591 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	return
 # 592 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 593 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_RivalFuturePlans::
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanWhereShouldIGoNext::
 # 594 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	checkplayergender
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanWhereShouldIGoNext, MSGBOX_DEFAULT
 # 595 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayWhatNextImStayingHere
-# 596 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanPreferCollectingSlowly
-# 597 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	release
-# 598 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 599 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 600 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_MayWhatNextImStayingHere::
-# 601 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayWhatNextImStayingHere, MSGBOX_DEFAULT
-# 602 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	return
+# 596 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 597 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_RivalFuturePlans::
+# 598 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	checkplayergender
+# 599 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayWhatNextImStayingHere
+# 600 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanPreferCollectingSlowly
+# 601 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	release
+# 602 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
 # 603 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 604 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_BrendanPreferCollectingSlowly:
+LittlerootTown_ProfessorBirchsLab_EventScript_MayWhatNextImStayingHere::
 # 605 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanPreferCollectingSlowly, MSGBOX_DEFAULT
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayWhatNextImStayingHere, MSGBOX_DEFAULT
 # 606 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	return
 # 607 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 608 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_RivalHaveYouGoneToBattleFrontier::
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanPreferCollectingSlowly:
 # 609 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	checkplayergender
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanPreferCollectingSlowly, MSGBOX_DEFAULT
 # 610 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayHaveYouGoneToBattleFrontier
-# 611 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanHaveYouGoneToBattleFrontier
-# 612 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	release
-# 613 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 614 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 615 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_MayHaveYouGoneToBattleFrontier::
-# 616 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayHaveYouGoneToBattleFrontier, MSGBOX_DEFAULT
-# 617 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	return
+# 611 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 612 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_RivalHaveYouGoneToBattleFrontier::
+# 613 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	checkplayergender
+# 614 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayHaveYouGoneToBattleFrontier
+# 615 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanHaveYouGoneToBattleFrontier
+# 616 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	release
+# 617 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
 # 618 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 619 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_BrendanHaveYouGoneToBattleFrontier::
+LittlerootTown_ProfessorBirchsLab_EventScript_MayHaveYouGoneToBattleFrontier::
 # 620 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanHaveYouGoneToBattleFrontier, MSGBOX_DEFAULT
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayHaveYouGoneToBattleFrontier, MSGBOX_DEFAULT
 # 621 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	return
 # 622 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 623 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_RivalTakeBreakFromFieldwork::
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanHaveYouGoneToBattleFrontier::
 # 624 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	checkplayergender
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanHaveYouGoneToBattleFrontier, MSGBOX_DEFAULT
 # 625 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayTakeBreakFromFieldwork
-# 626 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanTakeBreakFromFieldwork
-# 627 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	release
-# 628 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
-# 629 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 630 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_MayTakeBreakFromFieldwork::
-# 631 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayTakeBreakFromFieldwork, MSGBOX_DEFAULT
-# 632 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	return
+# 626 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 627 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_EventScript_RivalTakeBreakFromFieldwork::
+# 628 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	checkplayergender
+# 629 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayTakeBreakFromFieldwork
+# 630 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanTakeBreakFromFieldwork
+# 631 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	release
+# 632 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	end
 # 633 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 634 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_BrendanTakeBreakFromFieldwork::
+LittlerootTown_ProfessorBirchsLab_EventScript_MayTakeBreakFromFieldwork::
 # 635 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanTakeBreakFromFieldwork, MSGBOX_DEFAULT
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayTakeBreakFromFieldwork, MSGBOX_DEFAULT
 # 636 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	return
 # 637 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 638 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_PC::
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanTakeBreakFromFieldwork::
 # 639 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_PCUsedForResearch, MSGBOX_SIGN
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanTakeBreakFromFieldwork, MSGBOX_DEFAULT
 # 640 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	end
+	return
 # 641 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 642 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf::
+LittlerootTown_ProfessorBirchsLab_EventScript_PC::
 # 643 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_CrammedWithBooksOnPokemon, MSGBOX_SIGN
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_PCUsedForResearch, MSGBOX_SIGN
 # 644 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	end
 # 645 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 646 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_Book::
+LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf::
 # 647 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BookTooHardToRead, MSGBOX_SIGN
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_CrammedWithBooksOnPokemon, MSGBOX_SIGN
 # 648 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	end
 # 649 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 650 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall::
+LittlerootTown_ProfessorBirchsLab_EventScript_Book::
 # 651 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	lockall
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BookTooHardToRead, MSGBOX_SIGN
 # 652 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	pokenavcall LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall
+	end
 # 653 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitmessage
+
 # 654 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	clearflag FLAG_SCOTT_CALL_BATTLE_FRONTIER
+LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall::
 # 655 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	releaseall
+	lockall
 # 656 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	pokenavcall LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall
+# 657 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	waitmessage
+# 658 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	clearflag FLAG_SCOTT_CALL_BATTLE_FRONTIER
+# 659 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	releaseall
+# 660 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2::
-# 661 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 665 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	lock
-# 662 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 666 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	faceplayer
-# 663 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 667 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	compare VAR_BIRCH_LAB_STATE, 5
 	goto_if_ge LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_10
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_7:
-# 681 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 685 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	compare VAR_BIRCH_LAB_STATE, 5
 	goto_if_ge LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_6
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_4:
-# 685 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 689 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	msgbox LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_5, MSGBOX_DEFAULT
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_1:
-# 687 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 691 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	release
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_2:
-# 664 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 668 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	compare VAR_BIRCH_AIDE2_BALLS, 0
 	goto_if_eq LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_13
-# 668 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 672 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	compare VAR_BIRCH_AIDE2_BALLS, 1
 	goto_if_eq LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_14
-# 673 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	addvar VAR_BIRCH_AIDE2_BALLS, -1
-# 674 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	buffernumberstring STR_VAR_1, VAR_BIRCH_AIDE2_BALLS
-# 675 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_2, MSGBOX_DEFAULT
-# 676 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	giveitem ITEM_PREMIER_BALL, VAR_BIRCH_AIDE2_BALLS
 # 677 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_3, MSGBOX_DEFAULT
+	addvar VAR_BIRCH_AIDE2_BALLS, -1
 # 678 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	buffernumberstring STR_VAR_1, VAR_BIRCH_AIDE2_BALLS
+# 679 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_2, MSGBOX_DEFAULT
+# 680 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	giveitem ITEM_PREMIER_BALL, VAR_BIRCH_AIDE2_BALLS
+# 681 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	msgbox LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_3, MSGBOX_DEFAULT
+# 682 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	setvar VAR_BIRCH_AIDE2_BALLS, 1
 	goto LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_1
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_3:
-# 682 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 686 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	msgbox LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_4, MSGBOX_DEFAULT
 	goto LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_1
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_5:
-# 681 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 685 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	goto_if_unset FLAG_BADGE02_GET, LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_3
 	goto LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_4
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_6:
-# 681 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 685 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	goto_if_set FLAG_BADGE01_GET, LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_5
 	goto LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_4
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_10:
-# 663 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 667 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	goto_if_unset FLAG_BADGE01_GET, LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_2
 	goto LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_7
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_13:
-# 665 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 669 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	msgbox LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_0, MSGBOX_DEFAULT
-# 666 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 670 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	setvar VAR_BIRCH_AIDE2_BALLS, 1
 	goto LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_1
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_14:
-# 669 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 673 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	msgbox LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_1, MSGBOX_DEFAULT
 	goto LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_1
 
 
 LittlerootTown_ProfessorBirchsLab_EventScript_BlockBasementAccess::
-# 692 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	lock
-# 693 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	hidefollower
-# 694 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	msgbox LittlerootTown_ProfessorBirchsLab_EventScript_BlockBasementAccess_Text_0, MSGBOX_DEFAULT
 # 696 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	waitmovement 0
+	lock
 # 697 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	delay 5
+	hidefollower
 # 698 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	closemessage
-# 699 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	applymovement LOCALID_PLAYER, LittlerootTown_ProfessorBirchsLab_Movement_BlockBasementAccess
+	msgbox LittlerootTown_ProfessorBirchsLab_EventScript_BlockBasementAccess_Text_0, MSGBOX_DEFAULT
 # 700 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	waitmovement 0
 # 701 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	delay 5
+# 702 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	closemessage
+# 703 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	applymovement LOCALID_PLAYER, LittlerootTown_ProfessorBirchsLab_Movement_BlockBasementAccess
+# 704 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	waitmovement 0
+# 705 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	release
 	end
 
 
-# 705 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 706 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 707 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Movement_BlockBasementAccess:
-# 708 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	delay_16
 # 709 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	walk_down
+
 # 710 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	step_end
+
 # 711 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+LittlerootTown_ProfessorBirchsLab_Movement_BlockBasementAccess:
 # 712 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork:
+	delay_16
 # 713 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Hunh? PROF. BIRCH?\p"
+	walk_down
 # 714 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "The PROF's away on fieldwork.\n"
+	step_end
 # 715 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Ergo, he isn't here.\p"
+
 # 716 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Oh, let me explain what fieldwork is.\p"
+LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork:
 # 717 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "It is to study things in the natural\n"
+	.string "Hunh? PROF. BIRCH?\p"
 # 718 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "environment, like fields and mountains,\l"
+	.string "The PROF's away on fieldwork.\n"
 # 719 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "instead of a laboratory.\p"
+	.string "Ergo, he isn't here.\p"
 # 720 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "The PROF isn't one for doing desk work.\n"
+	.string "Oh, let me explain what fieldwork is.\p"
 # 721 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "He's the type of person who would\l"
+	.string "It is to study things in the natural\n"
 # 722 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "rather go outside and experience\l"
+	.string "environment, like fields and mountains,\l"
 # 723 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "things than read about them here.$"
+	.string "instead of a laboratory.\p"
 # 724 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
-# 725 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_BirchIsntOneForDeskWork:
-# 726 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "The PROF isn't one for doing desk work.\n"
-# 727 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 725 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "He's the type of person who would\l"
-# 728 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 726 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "rather go outside and experience\l"
-# 729 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 727 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "things than read about them here.$"
+# 728 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 729 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_Text_BirchIsntOneForDeskWork:
 # 730 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "The PROF isn't one for doing desk work.\n"
 # 731 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo:
+	.string "He's the type of person who would\l"
 # 732 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH is studying the habitats\n"
+	.string "rather go outside and experience\l"
 # 733 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "and distribution of POKéMON.\p"
+	.string "things than read about them here.$"
 # 734 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "The PROF enjoys {RIVAL}'s help, too.\n"
+
 # 735 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "There's a lot of love there.$"
+LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo:
 # 736 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "PROF. BIRCH is studying the habitats\n"
 # 737 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon:
+	.string "and distribution of POKéMON.\p"
 # 738 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: So, {PLAYER}{KUN}.\p"
+	.string "The PROF enjoys {RIVAL}'s help, too.\n"
 # 739 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "I've heard so much about you from\n"
+	.string "There's a lot of love there.$"
 # 740 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "your father.\p"
-# 741 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "The way you just battled out there…\p"
-# 742 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "You must have his blood in your\n"
-# 743 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "veins…\p$"
-# 744 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
+# 741 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon:
+# 742 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "PROF. BIRCH: So, {PLAYER}{KUN}.\p"
+# 743 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "I've heard so much about you from\n"
+# 744 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "your father.\p"
 # 745 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon:
+	.string "The way you just battled out there…\p"
 # 746 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: While you're at it, why not\n"
+	.string "You must have his blood in your\n"
 # 747 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "give a nickname to that {STR_VAR_1}?$"
+	.string "veins…\p$"
 # 748 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 749 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival:
+LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon:
 # 750 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: If you work at POKéMON\n"
+	.string "PROF. BIRCH: While you're at it, why not\n"
 # 751 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "and gain experience, I think you could\l"
+	.string "give a nickname to that {STR_VAR_1}?$"
 # 752 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "be useful…\p"
-# 753 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "{PLAYER}{KUN}, see if you can beat my kid,\n"
-# 754 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "{RIVAL}, in a POKéMON battle.$"
-# 755 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
+# 753 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival:
+# 754 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "PROF. BIRCH: If you work at POKéMON\n"
+# 755 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "and gain experience, I think you could\l"
 # 756 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou:
+	.string "be useful…\p"
 # 757 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: Great!\n"
+	.string "{PLAYER}{KUN}, see if you can beat my kid,\n"
 # 758 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Let's see how you fare…$"
+	.string "{RIVAL}, in a POKéMON battle.$"
 # 759 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 760 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay:
+LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou:
 # 761 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: Oh, don't be that way.\n"
+	.string "PROF. BIRCH: Great!\n"
 # 762 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Go fetch {RIVAL} and come back here.$"
+	.string "Let's see how you fare…$"
 # 763 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 764 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome:
+LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay:
 # 765 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: {RIVAL}!?\n"
+	.string "PROF. BIRCH: Oh, don't be that way.\n"
 # 766 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "{RIVAL} snatched my POKéMON!\p"
-# 767 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "Go fetch {RIVAL} and come back here.$"
+# 767 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
 # 768 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome:
 # 769 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex:
+	.string "PROF. BIRCH: {RIVAL}!?\n"
 # 770 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: {PLAYER}{KUN}…\p"
+	.string "{RIVAL} snatched my POKéMON!\p"
 # 771 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "I heard you beat {RIVAL}…\p"
+	.string "Go fetch {RIVAL} and come back here.$"
 # 772 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Here, {PLAYER}{KUN}, I ordered this for my\n"
+
 # 773 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "research, but I think you should have\l"
+LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex:
 # 774 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "this POKéDEX.$"
+	.string "PROF. BIRCH: {PLAYER}{KUN}…\p"
 # 775 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "I heard you beat {RIVAL}…\p"
 # 776 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex:
+	.string "Here, {PLAYER}{KUN}, I ordered this for my\n"
 # 777 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "{PLAYER} received the POKéDEX!$"
+	.string "research, but I think you should have\l"
 # 778 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "this POKéDEX.$"
 # 779 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
+
 # 780 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: You'll want a POKéDEX \n"
+LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex:
 # 781 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "if you're travelling around Hoenn.\p"
+	.string "{PLAYER} received the POKéDEX!$"
 # 782 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Like I mentioned before, strange\n"
+
 # 783 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "POKéMON have started appearing.\p"
+LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
 # 784 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "The less you know about a wilderness,\n"
+	.string "PROF. BIRCH: You'll want a POKéDEX \n"
 # 785 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "the more dangerous it can be!\p"
+	.string "if you're travelling around Hoenn.\p"
 # 786 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Use your POKéDEX to document the wild\n"
+	.string "Like I mentioned before, strange\n"
 # 787 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "POKéMON you see.$"
+	.string "POKéMON have started appearing.\p"
 # 788 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "The less you know about a wilderness,\n"
 # 789 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait:
+	.string "the more dangerous it can be!\p"
 # 790 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: Countless POKéMON\n"
+	.string "Use your POKéDEX to document the wild\n"
 # 791 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "await you!\p"
+	.string "POKéMON you see.$"
 # 792 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Argh, I'm getting the itch to get out\n"
+
 # 793 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "and do fieldwork again!$"
+LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait:
 # 794 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "PROF. BIRCH: Countless POKéMON\n"
 # 795 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese:
+	.string "await you!\p"
 # 796 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "MAY: Oh, wow, {PLAYER}{KUN}!\n"
+	.string "Argh, I'm getting the itch to get out\n"
 # 797 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "You got a POKéDEX, too!\p"
+	.string "and do fieldwork again!$"
 # 798 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "That's great! Just like me!\n"
-# 799 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "I've got something for you, too!$"
-# 800 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
+# 799 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese:
+# 800 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "MAY: Oh, wow, {PLAYER}{KUN}!\n"
 # 801 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls:
+	.string "You got a POKéDEX, too!\p"
 # 802 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "MAY: Try and catch some more\n"
+	.string "That's great! Just like me!\n"
 # 803 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "POKéMON.$"
+	.string "I've got something for you, too!$"
 # 804 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 805 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_OhYourBagsFull:
+LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls:
 # 806 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Oh? Your BAG's full.$"
+	.string "MAY: Try and catch some more\n"
 # 807 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "POKéMON.$"
 # 808 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext:
+
 # 809 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "MAY: I wonder where I should go look\n"
+LittlerootTown_ProfessorBirchsLab_Text_OhYourBagsFull:
 # 810 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "for POKéMON next?$"
+	.string "Oh? Your BAG's full.$"
 # 811 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 812 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese:
+LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext:
 # 813 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "BRENDAN: Huh…\n"
+	.string "MAY: I wonder where I should go look\n"
 # 814 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "So you got a POKéDEX, too.\p"
+	.string "for POKéMON next?$"
 # 815 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Well then, here.\n"
-# 816 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "I'll give you these.$"
-# 817 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
+# 816 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese:
+# 817 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "BRENDAN: Huh…\n"
 # 818 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls:
+	.string "So you got a POKéDEX, too.\p"
 # 819 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "BRENDAN: Try and catch some more\n"
+	.string "Well then, here.\n"
 # 820 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "POKéMON.$"
+	.string "I'll give you these.$"
 # 821 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 822 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_HeyYourBagsFull:
+LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls:
 # 823 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Hey, your BAG's full.$"
+	.string "BRENDAN: Try and catch some more\n"
 # 824 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "POKéMON.$"
 # 825 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_BrendanWhereShouldIGoNext:
+
 # 826 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "BRENDAN: Where should I look for\n"
+LittlerootTown_ProfessorBirchsLab_Text_HeyYourBagsFull:
 # 827 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "POKéMON next…$"
+	.string "Hey, your BAG's full.$"
 # 828 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 829 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_SeriousLookingMachine:
+LittlerootTown_ProfessorBirchsLab_Text_BrendanWhereShouldIGoNext:
 # 830 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "It's a serious-looking machine.\n"
+	.string "BRENDAN: Where should I look for\n"
 # 831 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "The PROF must use this for research.$"
+	.string "POKéMON next…$"
 # 832 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 833 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_PCUsedForResearch:
+LittlerootTown_ProfessorBirchsLab_Text_SeriousLookingMachine:
 # 834 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "It's a PC used for research.\n"
+	.string "It's a serious-looking machine.\n"
 # 835 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Better not mess around with it.$"
+	.string "The PROF must use this for research.$"
 # 836 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 837 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_CrammedWithBooksOnPokemon:
+LittlerootTown_ProfessorBirchsLab_Text_PCUsedForResearch:
 # 838 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "It's crammed with books on POKéMON.$"
+	.string "It's a PC used for research.\n"
 # 839 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "Better not mess around with it.$"
 # 840 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_BookTooHardToRead:
+
 # 841 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "It's a book that's too hard to read.$"
+LittlerootTown_ProfessorBirchsLab_Text_CrammedWithBooksOnPokemon:
 # 842 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "It's crammed with books on POKéMON.$"
 # 843 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational:
+
 # 844 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: Now…\p"
+LittlerootTown_ProfessorBirchsLab_Text_BookTooHardToRead:
 # 845 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "{PLAYER}{KUN} and {RIVAL}, I've had the two\n"
+	.string "It's a book that's too hard to read.$"
 # 846 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "of you help me study POKéMON.\p"
+
 # 847 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Thanks to your help, new facts\n"
+LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational:
 # 848 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "are coming to light.\p"
+	.string "PROF. BIRCH: Now…\p"
 # 849 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "It appears that in the HOENN region,\n"
+	.string "{PLAYER}{KUN} and {RIVAL}, I've had the two\n"
 # 850 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "there are also POKéMON from other\l"
+	.string "of you help me study POKéMON.\p"
 # 851 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "regions.\p"
+	.string "Thanks to your help, new facts\n"
 # 852 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "It goes to show how rich and varied\n"
+	.string "are coming to light.\p"
 # 853 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "the natural environments of HOENN\l"
+	.string "It appears that in the HOENN region,\n"
 # 854 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "happen to be.\p"
+	.string "there are also POKéMON from other\l"
 # 855 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "That's why I think it's necessary for\n"
+	.string "regions.\p"
 # 856 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "me to upgrade your POKéDEX to\l"
+	.string "It goes to show how rich and varied\n"
 # 857 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "the NATIONAL Mode.\p"
+	.string "the natural environments of HOENN\l"
 # 858 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Here, let me see your POKéDEX units.$"
+	.string "happen to be.\p"
 # 859 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "That's why I think it's necessary for\n"
 # 860 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_MayUpgradeSoCool:
+	.string "me to upgrade your POKéDEX to\l"
 # 861 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "MAY: Eheheh!\p"
+	.string "the NATIONAL Mode.\p"
 # 862 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "It's so cool that even my POKéDEX\n"
+	.string "Here, let me see your POKéDEX units.$"
 # 863 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "is getting updated!\p"
+
 # 864 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "It's because you went out and caught\n"
+LittlerootTown_ProfessorBirchsLab_Text_MayUpgradeSoCool:
 # 865 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "so many POKéMON, {PLAYER}{KUN}!$"
+	.string "MAY: Eheheh!\p"
 # 866 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "It's so cool that even my POKéDEX\n"
 # 867 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_BrendanYouCanThankMe:
+	.string "is getting updated!\p"
 # 868 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "BRENDAN: I went out all over HOENN\n"
+	.string "It's because you went out and caught\n"
 # 869 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "and checked out POKéMON.\p"
+	.string "so many POKéMON, {PLAYER}{KUN}!$"
 # 870 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "You can thank me for getting\n"
+
 # 871 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "the NATIONAL Mode POKéDEX.\p"
+LittlerootTown_ProfessorBirchsLab_Text_BrendanYouCanThankMe:
 # 872 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Yep, you're lucky, {PLAYER}!$"
+	.string "BRENDAN: I went out all over HOENN\n"
 # 873 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "and checked out POKéMON.\p"
 # 874 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_OkayAllDone:
+	.string "You can thank me for getting\n"
 # 875 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: Okay, all done!$"
+	.string "the NATIONAL Mode POKéDEX.\p"
 # 876 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "Yep, you're lucky, {PLAYER}!$"
 # 877 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_PokedexUpgradedToNational:
+
 # 878 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "{PLAYER}'s POKéDEX was upgraded\n"
+LittlerootTown_ProfessorBirchsLab_Text_OkayAllDone:
 # 879 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "to the NATIONAL Mode!$"
+	.string "PROF. BIRCH: Okay, all done!$"
 # 880 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 881 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting2:
+LittlerootTown_ProfessorBirchsLab_Text_PokedexUpgradedToNational:
 # 882 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: But listen.\n"
+	.string "{PLAYER}'s POKéDEX was upgraded\n"
 # 883 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "You've become the CHAMPION,\l"
+	.string "to the NATIONAL Mode!$"
 # 884 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "but your POKéMON journey isn't over.\p"
+
 # 885 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "There is no end to the road\n"
+LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting2:
 # 886 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "that is POKéMON.\p"
+	.string "PROF. BIRCH: But listen.\n"
 # 887 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Somewhere, there is a grassy patch\n"
+	.string "You've become the CHAMPION,\l"
 # 888 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "that's waiting for you!$"
+	.string "but your POKéMON journey isn't over.\p"
 # 889 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "There is no end to the road\n"
 # 890 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_MayTakeBreakFromFieldwork:
+	.string "that is POKéMON.\p"
 # 891 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "MAY: I think I'll take a short break\n"
+	.string "Somewhere, there is a grassy patch\n"
 # 892 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "from fieldwork.\p"
+	.string "that's waiting for you!$"
 # 893 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "I think I'll help the PROF here for\n"
+
 # 894 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "a while.$"
+LittlerootTown_ProfessorBirchsLab_Text_MayTakeBreakFromFieldwork:
 # 895 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "MAY: I think I'll take a short break\n"
 # 896 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_BrendanTakeBreakFromFieldwork:
+	.string "from fieldwork.\p"
 # 897 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "BRENDAN: For the time being,\n"
+	.string "I think I'll help the PROF here for\n"
 # 898 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "I'm taking a break from fieldwork.\p"
+	.string "a while.$"
 # 899 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "I'll be helping out the PROF here\n"
+
 # 900 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "for a while.$"
+LittlerootTown_ProfessorBirchsLab_Text_BrendanTakeBreakFromFieldwork:
 # 901 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "BRENDAN: For the time being,\n"
 # 902 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_CompletedDexChoosePokemon:
+	.string "I'm taking a break from fieldwork.\p"
 # 903 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: Oh, {PLAYER}{KUN}!\n"
+	.string "I'll be helping out the PROF here\n"
 # 904 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Let's have a look at your POKéDEX.\p"
+	.string "for a while.$"
 # 905 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "… … … … … …\n"
+
 # 906 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "… … … … … …\p"
+LittlerootTown_ProfessorBirchsLab_Text_CompletedDexChoosePokemon:
 # 907 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Yes, there's no doubt about it.\p"
+	.string "PROF. BIRCH: Oh, {PLAYER}{KUN}!\n"
 # 908 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "You really have completed the HOENN\n"
+	.string "Let's have a look at your POKéDEX.\p"
 # 909 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "region's POKéDEX.\p"
+	.string "… … … … … …\n"
 # 910 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "That's more than just impressive.\p"
+	.string "… … … … … …\p"
 # 911 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "I have a gift for you.\p"
+	.string "Yes, there's no doubt about it.\p"
 # 912 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Consider it my show of appreciation\n"
+	.string "You really have completed the HOENN\n"
 # 913 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "for the fantastic work you've done.\p"
+	.string "region's POKéDEX.\p"
 # 914 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "My gift is a rare POKéMON only found\n"
+	.string "That's more than just impressive.\p"
 # 915 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "in another region!\p"
+	.string "I have a gift for you.\p"
 # 916 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "You can have any one of these\n"
+	.string "Consider it my show of appreciation\n"
 # 917 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "three POKéMON!$"
+	.string "for the fantastic work you've done.\p"
 # 918 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "My gift is a rare POKéMON only found\n"
 # 919 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_CanHaveAnyOneOfRarePokemon:
+	.string "in another region!\p"
 # 920 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: These are rare POKéMON\n"
-# 921 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "only found in another region!\p"
-# 922 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "You can have any one of these\n"
-# 923 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 921 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "three POKéMON!$"
+# 922 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+
+# 923 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_Text_CanHaveAnyOneOfRarePokemon:
 # 924 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "PROF. BIRCH: These are rare POKéMON\n"
 # 925 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_YoullTakeCyndaquil:
+	.string "only found in another region!\p"
 # 926 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: The FIRE POKéMON\n"
+	.string "You can have any one of these\n"
 # 927 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "CYNDAQUIL caught your eye!\p"
+	.string "three POKéMON!$"
 # 928 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "You're as sharp as ever!\p"
+
 # 929 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "So the CYNDAQUIL is your choice?$"
+LittlerootTown_ProfessorBirchsLab_Text_YoullTakeCyndaquil:
 # 930 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "PROF. BIRCH: The FIRE POKéMON\n"
 # 931 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_YoullTakeTotodile:
+	.string "CYNDAQUIL caught your eye!\p"
 # 932 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: The WATER POKéMON\n"
+	.string "You're as sharp as ever!\p"
 # 933 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "TOTODILE is your choice!\p"
+	.string "So the CYNDAQUIL is your choice?$"
 # 934 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "You know how to pick a good one.\p"
+
 # 935 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "So, you'll take the TOTODILE?$"
+LittlerootTown_ProfessorBirchsLab_Text_YoullTakeTotodile:
 # 936 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "PROF. BIRCH: The WATER POKéMON\n"
 # 937 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_YoullTakeChikorita:
+	.string "TOTODILE is your choice!\p"
 # 938 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: The GRASS POKéMON\n"
+	.string "You know how to pick a good one.\p"
 # 939 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "CHIKORITA is your choice!\p"
+	.string "So, you'll take the TOTODILE?$"
 # 940 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "You sure know what you're doing.\p"
+
 # 941 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "So, you'll take the CHIKORITA?$"
+LittlerootTown_ProfessorBirchsLab_Text_YoullTakeChikorita:
 # 942 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "PROF. BIRCH: The GRASS POKéMON\n"
 # 943 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_TakeYourTimeAllInvaluable:
+	.string "CHIKORITA is your choice!\p"
 # 944 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: Take your time before\n"
+	.string "You sure know what you're doing.\p"
 # 945 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "you decide.\p"
+	.string "So, you'll take the CHIKORITA?$"
 # 946 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "They're all invaluable POKéMON.$"
+
 # 947 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+LittlerootTown_ProfessorBirchsLab_Text_TakeYourTimeAllInvaluable:
 # 948 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-@ Unused
+	.string "PROF. BIRCH: Take your time before\n"
 # 949 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_PickedFinePokemon:
+	.string "you decide.\p"
 # 950 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: I see!\n"
+	.string "They're all invaluable POKéMON.$"
 # 951 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "You picked a fine POKéMON!$"
-# 952 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
+# 952 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+@ Unused
 # 953 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_ReceivedJohtoStarter:
+LittlerootTown_ProfessorBirchsLab_Text_PickedFinePokemon:
 # 954 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "{PLAYER} received the {STR_VAR_1}\n"
+	.string "PROF. BIRCH: I see!\n"
 # 955 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "from PROF. BIRCH!$"
+	.string "You picked a fine POKéMON!$"
 # 956 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 957 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-@ Unused
+LittlerootTown_ProfessorBirchsLab_Text_ReceivedJohtoStarter:
 # 958 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_NicknameJohtoStarter:
+	.string "{PLAYER} received the {STR_VAR_1}\n"
 # 959 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Want to give a nickname to\n"
+	.string "from PROF. BIRCH!$"
 # 960 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "the {STR_VAR_1} you received?$"
+
 # 961 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+@ Unused
 # 962 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting:
+LittlerootTown_ProfessorBirchsLab_Text_NicknameJohtoStarter:
 # 963 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "PROF. BIRCH: Listen, {PLAYER}{KUN}.\n"
+	.string "Want to give a nickname to\n"
 # 964 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "You've completed the HOENN POKéDEX,\l"
+	.string "the {STR_VAR_1} you received?$"
 # 965 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "but your POKéMON journey isn't over.\p"
-# 966 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "There is no end to the road\n"
-# 967 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "that is POKéMON.\p"
-# 968 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Somewhere, there is a grassy patch\n"
-# 969 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "that's waiting for you!$"
-# 970 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
+# 966 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting:
+# 967 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "PROF. BIRCH: Listen, {PLAYER}{KUN}.\n"
+# 968 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "You've completed the HOENN POKéDEX,\l"
+# 969 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "but your POKéMON journey isn't over.\p"
+# 970 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "There is no end to the road\n"
 # 971 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_BetterLeaveOthersAlone:
+	.string "that is POKéMON.\p"
 # 972 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "You received the promised POKéMON.\n"
+	.string "Somewhere, there is a grassy patch\n"
 # 973 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Better leave the others alone.$"
+	.string "that's waiting for you!$"
 # 974 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
 # 975 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-@ Unused
+LittlerootTown_ProfessorBirchsLab_Text_BetterLeaveOthersAlone:
 # 976 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_DontHaveAnyRoomForPokemon:
+	.string "You received the promised POKéMON.\n"
 # 977 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Oh, you don't have any room for\n"
+	.string "Better leave the others alone.$"
 # 978 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "this POKéMON.$"
+
 # 979 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+@ Unused
 # 980 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_MayWhatNextImStayingHere:
+LittlerootTown_ProfessorBirchsLab_Text_DontHaveAnyRoomForPokemon:
 # 981 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "MAY: {PLAYER}{KUN}, after this…\n"
+	.string "Oh, you don't have any room for\n"
 # 982 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "What are you going to do?\p"
+	.string "this POKéMON.$"
 # 983 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Are you going to keep battling\n"
+
 # 984 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "and sharpening your skills?\p"
+LittlerootTown_ProfessorBirchsLab_Text_MayWhatNextImStayingHere:
 # 985 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Or are you going to try filling\n"
+	.string "MAY: {PLAYER}{KUN}, after this…\n"
 # 986 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "the NATIONAL POKéDEX?\p"
+	.string "What are you going to do?\p"
 # 987 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "I'm staying here to help the PROF.$"
+	.string "Are you going to keep battling\n"
 # 988 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+	.string "and sharpening your skills?\p"
 # 989 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_BrendanPreferCollectingSlowly:
+	.string "Or are you going to try filling\n"
 # 990 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "BRENDAN: Rather than collecting\n"
+	.string "the NATIONAL POKéDEX?\p"
 # 991 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "POKéMON, I prefer slowly and \l"
+	.string "I'm staying here to help the PROF.$"
 # 992 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "steadily raising the one I chose.$"
+
 # 993 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+LittlerootTown_ProfessorBirchsLab_Text_BrendanPreferCollectingSlowly:
 # 994 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_MayHaveYouGoneToBattleFrontier:
+	.string "BRENDAN: Rather than collecting\n"
 # 995 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "MAY: Oh, hi, {PLAYER}{KUN}!\n"
+	.string "POKéMON, I prefer slowly and \l"
 # 996 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Have you gone to that place,\l"
+	.string "steadily raising the one I chose.$"
 # 997 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "the BATTLE FRONTIER?$"
+
 # 998 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-
+LittlerootTown_ProfessorBirchsLab_Text_MayHaveYouGoneToBattleFrontier:
 # 999 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_BrendanHaveYouGoneToBattleFrontier:
+	.string "MAY: Oh, hi, {PLAYER}{KUN}!\n"
 # 1000 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "BRENDAN: Hey, {PLAYER}!\n"
+	.string "Have you gone to that place,\l"
 # 1001 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "Have you gone out to that place,\l"
-# 1002 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "the BATTLE FRONTIER?$"
-# 1003 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 1002 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 
+# 1003 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+LittlerootTown_ProfessorBirchsLab_Text_BrendanHaveYouGoneToBattleFrontier:
 # 1004 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
+	.string "BRENDAN: Hey, {PLAYER}!\n"
 # 1005 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "… … … … … …\n"
+	.string "Have you gone out to that place,\l"
 # 1006 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "… … … … … Beep!\p"
+	.string "the BATTLE FRONTIER?$"
 # 1007 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "SCOTT: Hi, hi, {PLAYER}!\n"
+
 # 1008 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "It's me, SCOTT.\p"
+LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
 # 1009 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "I'm aboard the S.S. TIDAL now.\n"
-# 1010 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "It feels great to be on the sea!\p"
-# 1011 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "By the way…\p"
-# 1012 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "There's this place that I'd like to\n"
-# 1013 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "invite you to for a visit.\p"
-# 1014 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "If you're interested, board a ferry\n"
-# 1015 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "at either SLATEPORT or LILYCOVE.\p"
-# 1016 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "I'll fill you in on the details when\n"
-# 1017 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
-	.string "we meet. I'll be waiting!\p"
-# 1018 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "… … … … … …\n"
+# 1010 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "… … … … … Beep!\p"
+# 1011 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "SCOTT: Hi, hi, {PLAYER}!\n"
+# 1012 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "It's me, SCOTT.\p"
+# 1013 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "I'm aboard the S.S. TIDAL now.\n"
+# 1014 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "It feels great to be on the sea!\p"
+# 1015 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "By the way…\p"
+# 1016 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "There's this place that I'd like to\n"
+# 1017 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "invite you to for a visit.\p"
+# 1018 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "If you're interested, board a ferry\n"
 # 1019 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "at either SLATEPORT or LILYCOVE.\p"
+# 1020 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "I'll fill you in on the details when\n"
+# 1021 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "we meet. I'll be waiting!\p"
+# 1022 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "… … … … … …\n"
+# 1023 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "… … … … … Click!$"
 
+LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival_Text_0:
+# 125 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "Yes, you seem like you can handle\n"
+	.string "yourself in the field…\p"
+	.string "Could I ask you to track down that\n"
+	.string "troublesome kid of mine?$"
+
+LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival_Text_0:
+# 131 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+	.string "Great!\p"
+	.string "Go find {RIVAL} and come back here.\p"
+	.string "I've got some strong words for that\n"
+	.string "little ruffian…$"
+
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_0:
-# 665 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 669 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "So the PROFESSOR gave you a POKéDEX?\p"
 	.string "It can be hard to get started\n"
 	.string "collecting POKéDEX data when you're a\l"
@@ -2053,7 +2064,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_0:
 	.string "the other TRAINERS you meet!$"
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_1:
-# 669 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 673 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "What?\n"
 	.string "You haven't caught any new POKéMON?\p"
 	.string "Get out there and learn something!\n"
@@ -2061,20 +2072,20 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_1:
 	.string "on it for each new catch!$"
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_2:
-# 675 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 679 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "So you've caught {STR_VAR_1} since\n"
 	.string "the last time we spoke?\p"
 	.string "Then here's your reward!$"
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_3:
-# 677 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 681 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "Now that your POKéBALLS pocket is\n"
 	.string "topped off you should have no trouble\l"
 	.string "getting back out there to catch more\l"
 	.string "POKéMON!$"
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_4:
-# 682 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 686 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "Let's see how you're doing…\p"
 	.string "… … … …\p"
 	.string "Ah!\n"
@@ -2090,7 +2101,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_4:
 	.string "research too!$"
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_5:
-# 685 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 689 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "The PROFESSOR has been collecting data\n"
 	.string "on POKéMON his whole life,\p"
 	.string "but once our lab partnered with DEVON\n"
@@ -2099,6 +2110,6 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Aide2_Text_5:
 	.string "him to really pick up the pace!$"
 
 LittlerootTown_ProfessorBirchsLab_EventScript_BlockBasementAccess_Text_0:
-# 694 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+# 698 "data//maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
 	.string "You shouldn't go down there without\n"
 	.string "permission…$"

@@ -78,12 +78,16 @@ Route101_EventScript_PreventExitNorth::
 	releaseall
 	end
 
-Route101_EventScript_PleadingBirch::
+`
+
+script Route101_EventScript_PleadingBirch{
 	lockall
-	msgbox Route101_Text_DontLeaveMe, MSGBOX_DEFAULT
+	msgbox(format("What are you doing??\lSlay this fowl beast!"), MSGBOX_DEFAULT)
 	closemessage
 	releaseall
-	end
+}
+
+raw`
 
 Route101_Movement_PreventExitSouth:
 	walk_up
@@ -293,11 +297,13 @@ Route101_Text_DontLeaveMe:
 Route101_Text_YouSavedMe:
 	.string "PROF. BIRCH: Whew…\p"
 	.string "I was in the tall grass studying wild\n"
-	.string "POKéMON when I was jumped.\p"
-	.string "My idiot kid must have\n"
-	.string "‘borrowed’ my POKéMON again . . .\p"
+	.string "POKéMON when I was attacked.\p"
+	.string "Normally this wouldn't have been\n"
+	.string "a problem,\p"
+	.string "but my idiot kid must've\n"
+	.string "“borrowed” my POKéMON again…\p"
 	.string "This is a dangerous place to chat, so\n"
-	.string "lets off to my POKéMON LAB, okay?$"
+	.string "lets go to my POKéMON LAB, okay?$"
 
 Route101_Text_TakeTiredPokemonToPokeCenter:
 	.string "If POKéMON get tired, take them to\n"

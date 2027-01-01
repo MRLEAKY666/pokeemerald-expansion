@@ -1805,11 +1805,11 @@ LittlerootTown_Text_OurNewHomeLetsGoInside:
 # 903 "data//maps/LittlerootTown/scripts.pory"
 	.string "MOM: We're here.\p"
 # 904 "data//maps/LittlerootTown/scripts.pory"
-	.string "It must be dangerous riding with our\n"
+	.string "It must have been dangerous riding\n"
 # 905 "data//maps/LittlerootTown/scripts.pory"
-	.string "things in the back of the moving truck.\p"
+	.string "in the back of the moving truck!\p"
 # 906 "data//maps/LittlerootTown/scripts.pory"
-	.string "Well, this is our new house\n"
+	.string "Anyway, this is our new house\n"
 # 907 "data//maps/LittlerootTown/scripts.pory"
 	.string "in LITTLEROOT TOWN.\p"
 # 908 "data//maps/LittlerootTown/scripts.pory"
@@ -1845,11 +1845,11 @@ LittlerootTown_Text_SwitchShoesWithRunningShoes:
 # 923 "data//maps/LittlerootTown/scripts.pory"
 LittlerootTown_Text_ComeHomeIfAnythingHappens:
 # 924 "data//maps/LittlerootTown/scripts.pory"
-	.string ". . . . . .\n"
+	.string "… … … … … … …\n"
 # 925 "data//maps/LittlerootTown/scripts.pory"
-	.string ". . . . . .\p"
+	.string "… … … … … … …\p"
 # 926 "data//maps/LittlerootTown/scripts.pory"
-	.string "Stay out of the papers . . .\p"
+	.string "Stay out of the papers…\l"
 # 927 "data//maps/LittlerootTown/scripts.pory"
 	.string "And don't get caught!$"
 # 928 "data//maps/LittlerootTown/scripts.pory"
@@ -1881,92 +1881,96 @@ LittlerootTown_Text_BirchSpendsDaysInLab:
 # 941 "data//maps/LittlerootTown/scripts.pory"
 LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut:
 # 942 "data//maps/LittlerootTown/scripts.pory"
-	.string "Um, um, um!\p"
+	.string "Um, um, um!\l"
 # 943 "data//maps/LittlerootTown/scripts.pory"
-	.string "PROF. BIRCH said he's working on\n"
+	.string "I wouldn't go up there!\p"
 # 944 "data//maps/LittlerootTown/scripts.pory"
-	.string "something, so don't bother him!$"
+	.string "There's scary POKéMON in the woods!$"
 # 945 "data//maps/LittlerootTown/scripts.pory"
 
 # 946 "data//maps/LittlerootTown/scripts.pory"
 LittlerootTown_Text_DangerousIfYouDontHavePokemon:
 # 947 "data//maps/LittlerootTown/scripts.pory"
-	.string "That's what he told me\n"
+	.string "That's what PROF. BIRCH told me\n"
 # 948 "data//maps/LittlerootTown/scripts.pory"
-	.string "at least . . .$"
+	.string "at least… … …$"
 # 949 "data//maps/LittlerootTown/scripts.pory"
 
 # 950 "data//maps/LittlerootTown/scripts.pory"
 LittlerootTown_Text_CanYouGoSeeWhatsHappening:
 # 951 "data//maps/LittlerootTown/scripts.pory"
-	.string "The Professor needs help!$"
+	.string "Someone is calling for help!\p"
 # 952 "data//maps/LittlerootTown/scripts.pory"
-
+	.string "You have a POKéMON!\l"
 # 953 "data//maps/LittlerootTown/scripts.pory"
-LittlerootTown_Text_YouSavedBirch:
+	.string "Are you going to try and save them?$"
 # 954 "data//maps/LittlerootTown/scripts.pory"
-	.string "You saved PROF. BIRCH!\n"
+
 # 955 "data//maps/LittlerootTown/scripts.pory"
-	.string "I'm so glad!$"
+LittlerootTown_Text_YouSavedBirch:
 # 956 "data//maps/LittlerootTown/scripts.pory"
-
+	.string "You saved PROF. BIRCH!\n"
 # 957 "data//maps/LittlerootTown/scripts.pory"
-LittlerootTown_Text_GoodLuckCatchingPokemon:
+	.string "I'm so glad!$"
 # 958 "data//maps/LittlerootTown/scripts.pory"
-	.string "Are you going to catch POKéMON?\n"
+
 # 959 "data//maps/LittlerootTown/scripts.pory"
-	.string "Good luck!$"
+LittlerootTown_Text_GoodLuckCatchingPokemon:
 # 960 "data//maps/LittlerootTown/scripts.pory"
-
+	.string "Are you going to catch POKéMON?\n"
 # 961 "data//maps/LittlerootTown/scripts.pory"
-LittlerootTown_Text_TownSign:
+	.string "Good luck!$"
 # 962 "data//maps/LittlerootTown/scripts.pory"
-	.string "LITTLEROOT TOWN\n"
+
 # 963 "data//maps/LittlerootTown/scripts.pory"
-	.string "“A town that can't be shaded any hue.”$"
+LittlerootTown_Text_TownSign:
 # 964 "data//maps/LittlerootTown/scripts.pory"
-
+	.string "LITTLEROOT TOWN\n"
 # 965 "data//maps/LittlerootTown/scripts.pory"
-LittlerootTown_Text_ProfBirchsLab:
+	.string "“A town that can't be shaded any hue.”$"
 # 966 "data//maps/LittlerootTown/scripts.pory"
-	.string "PROF. BIRCH'S POKéMON LAB$"
+
 # 967 "data//maps/LittlerootTown/scripts.pory"
-
+LittlerootTown_Text_ProfBirchsLab:
 # 968 "data//maps/LittlerootTown/scripts.pory"
-LittlerootTown_Text_PlayersHouse:
+	.string "PROF. BIRCH'S POKéMON LAB$"
 # 969 "data//maps/LittlerootTown/scripts.pory"
-	.string "{PLAYER}'s HOUSE$"
+
 # 970 "data//maps/LittlerootTown/scripts.pory"
-
+LittlerootTown_Text_PlayersHouse:
 # 971 "data//maps/LittlerootTown/scripts.pory"
-LittlerootTown_Text_ProfBirchsHouse:
+	.string "{PLAYER}'s HOUSE$"
 # 972 "data//maps/LittlerootTown/scripts.pory"
-	.string "PROF. BIRCH'S HOUSE$"
-# 973 "data//maps/LittlerootTown/scripts.pory"
 
+# 973 "data//maps/LittlerootTown/scripts.pory"
+LittlerootTown_Text_ProfBirchsHouse:
 # 974 "data//maps/LittlerootTown/scripts.pory"
-LittlerootTown_Text_BirchSomethingToShowYouAtLab:
+	.string "PROF. BIRCH'S HOUSE$"
 # 975 "data//maps/LittlerootTown/scripts.pory"
-	.string "PROF. BIRCH: Well, well, {PLAYER}{KUN}!\n"
+
 # 976 "data//maps/LittlerootTown/scripts.pory"
-	.string "That was good work out there!\p"
+LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 # 977 "data//maps/LittlerootTown/scripts.pory"
-	.string "I knew there was something special\n"
+	.string "PROF. BIRCH: Well, well, {PLAYER}{KUN}!\n"
 # 978 "data//maps/LittlerootTown/scripts.pory"
-	.string "about you when I first saw you,\l"
+	.string "That was good work out there!\p"
 # 979 "data//maps/LittlerootTown/scripts.pory"
-	.string "but I never expected this.\p"
+	.string "I knew there was something special\n"
 # 980 "data//maps/LittlerootTown/scripts.pory"
-	.string "Oh, yes. Do you still have the POKéDEX\n"
+	.string "about you when I first saw you,\l"
 # 981 "data//maps/LittlerootTown/scripts.pory"
-	.string "I gave you?\p"
+	.string "but I never expected this.\p"
 # 982 "data//maps/LittlerootTown/scripts.pory"
-	.string "I have something to show you.\n"
+	.string "Oh, yes. Do you still have the POKéDEX\n"
 # 983 "data//maps/LittlerootTown/scripts.pory"
+	.string "I gave you?\p"
+# 984 "data//maps/LittlerootTown/scripts.pory"
+	.string "I have something to show you.\n"
+# 985 "data//maps/LittlerootTown/scripts.pory"
 	.string "Let's go to my LAB.$"
 
 LittlerootTown_EventScript_BirchSpawn::
-# 988 "data//maps/LittlerootTown/scripts.pory"
+# 990 "data//maps/LittlerootTown/scripts.pory"
 	setflag FLAG_RESCUED_BIRCH
 	return
 

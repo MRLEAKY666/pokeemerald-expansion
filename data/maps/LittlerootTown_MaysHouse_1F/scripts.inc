@@ -197,534 +197,548 @@ LittlerootTown_MaysHouse_1F_EventScript_YoureNewNeighbor::
 # 99 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 2
 # 100 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	releaseall
+	setvar VAR_LITTLEROOT_RIVAL_STATE, 3
 # 101 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	end
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_POKE_BALL
 # 102 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_BEDROOM
 # 103 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_Movement_RivalMomApproach:
+	setvar VAR_LITTLEROOT_TOWN_STATE, 1
 # 104 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_down
+	releaseall
 # 105 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_left
+	end
 # 106 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_left
+
 # 107 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_left
+LittlerootTown_MaysHouse_1F_Movement_RivalMomApproach:
 # 108 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_left
+	walk_down
 # 109 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	walk_left
 # 110 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	step_end
-# 111 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 112 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-RivalsHouse_1F_EventScript_RivalMom::
-# 113 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	lock
-# 114 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	faceplayer
-# 115 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	goto_if_set FLAG_DEFEATED_RIVAL_ROUTE103, RivalsHouse_1F_EventScript_GoHomeEverySoOften
-# 116 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	goto_if_set FLAG_SYS_POKEMON_GET, RivalsHouse_1F_EventScript_RivalIsOnRoute103
-# 117 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	goto_if_eq VAR_LITTLEROOT_RIVAL_STATE, 3, RivalsHouse_1F_EventScript_RivalTooBusy
-# 118 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	special GetRivalSonDaughterString
-# 119 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	msgbox RivalsHouse_1F_Text_LikeChildLikeFather, MSGBOX_DEFAULT
-# 120 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	release
-# 121 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	end
-# 122 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 123 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-RivalsHouse_1F_EventScript_RivalTooBusy::
-# 124 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	msgbox RivalsHouse_1F_Text_TooBusyToNoticeVisit, MSGBOX_DEFAULT
-# 125 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	release
-# 126 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	end
-# 127 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 128 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-RivalsHouse_1F_EventScript_RivalIsOnRoute103::
-# 129 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	msgbox RivalsHouse_1F_Text_WentOutToRoute103, MSGBOX_DEFAULT
-# 130 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	release
-# 131 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	end
-# 132 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 133 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-RivalsHouse_1F_EventScript_GoHomeEverySoOften::
-# 134 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	msgbox RivalsHouse_1F_Text_ShouldGoHomeEverySoOften, MSGBOX_DEFAULT
-# 135 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	release
-# 136 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	end
-# 137 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 138 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-RivalsHouse_1F_EventScript_RivalSibling::
-# 139 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	lock
-# 140 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	faceplayer
-# 141 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	special GetPlayerBigGuyGirlString
-# 142 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	msgbox RivalsHouse_1F_Text_DoYouHavePokemon, MSGBOX_DEFAULT
-# 143 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	release
-# 144 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	end
-# 145 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 146 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_EventScript_GoSeeRoom::
-# 147 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	lockall
-# 148 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	setvar VAR_0x8004, LOCALID_PLAYERS_HOUSE_1F_MOM
-# 149 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	setvar VAR_0x8005, FEMALE
-# 150 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	applymovement VAR_0x8004, Common_Movement_WalkInPlaceFasterRight
-# 151 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	waitmovement 0
-# 152 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	goto PlayersHouse_1F_EventScript_MomGoSeeRoom
-# 153 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	end
-# 154 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 155 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_EventScript_MeetRival0::
-# 156 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	lockall
-# 157 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	setvar VAR_0x8008, 0
-# 158 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	goto LittlerootTown_MaysHouse_1F_EventScript_MeetRival
-# 159 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	end
-# 160 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 161 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_EventScript_MeetRival1::
-# 162 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	lockall
-# 163 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	setvar VAR_0x8008, 1
-# 164 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	goto LittlerootTown_MaysHouse_1F_EventScript_MeetRival
-# 165 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	end
-# 166 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 167 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_EventScript_MeetRival2::
-# 168 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	lockall
-# 169 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	setvar VAR_0x8008, 2
-# 170 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	goto LittlerootTown_MaysHouse_1F_EventScript_MeetRival
-# 171 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	end
-# 172 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 173 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_EventScript_MeetRival::
-# 174 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	playse SE_EXIT
-# 175 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	delay 10
-# 176 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	addobject LOCALID_RIVALS_HOUSE_1F_RIVAL
-# 177 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	delay 30
-# 178 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	playse SE_PIN
-# 179 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	applymovement LOCALID_RIVALS_HOUSE_1F_RIVAL, Common_Movement_ExclamationMark
-# 180 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	waitmovement 0
-# 181 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	applymovement LOCALID_RIVALS_HOUSE_1F_RIVAL, Common_Movement_Delay48
-# 182 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	waitmovement 0
-# 183 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	call_if_ne VAR_0x8008, 1, LittlerootTown_MaysHouse_1F_EventScript_PlayerFaceMay
-# 184 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	playbgm MUS_ENCOUNTER_MAY, TRUE
-# 185 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	call_if_eq VAR_0x8008, 0, LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer0
-# 186 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	call_if_eq VAR_0x8008, 1, LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer1
-# 187 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	call_if_eq VAR_0x8008, 2, LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer2
-# 188 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	msgbox RivalsHouse_1F_Text_MayWhoAreYou, MSGBOX_DEFAULT
-# 189 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	closemessage
-# 190 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	call_if_eq VAR_0x8008, 0, LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs0
-# 191 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	call_if_eq VAR_0x8008, 1, LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs1
-# 192 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	call_if_eq VAR_0x8008, 2, LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs2
-# 193 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	playse SE_EXIT
-# 194 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	removeobject LOCALID_RIVALS_HOUSE_1F_RIVAL
-# 195 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MAY
-# 196 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_POKE_BALL
-# 197 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_BEDROOM
-# 198 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	delay 30
-# 199 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	setvar VAR_LITTLEROOT_RIVAL_STATE, 3
-# 200 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	setvar VAR_LITTLEROOT_TOWN_STATE, 1
-# 201 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	savebgm MUS_DUMMY
-# 202 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	fadedefaultbgm
-# 203 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	releaseall
-# 204 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	end
-# 205 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 206 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_EventScript_PlayerFaceMay::
-# 207 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-# 208 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	waitmovement 0
-# 209 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	return
-# 210 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 211 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer0::
-# 212 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	applymovement LOCALID_RIVALS_HOUSE_1F_RIVAL, LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer0
-# 213 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	waitmovement 0
-# 214 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	return
-# 215 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 216 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer1::
-# 217 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	applymovement LOCALID_RIVALS_HOUSE_1F_RIVAL, LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer1
-# 218 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	waitmovement 0
-# 219 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	return
-# 220 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 221 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer2::
-# 222 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	applymovement LOCALID_RIVALS_HOUSE_1F_RIVAL, LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer2
-# 223 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	waitmovement 0
-# 224 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	return
-# 225 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 226 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer0:
-# 227 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_in_place_faster_left
-# 228 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	walk_left
-# 229 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_in_place_faster_up
-# 230 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_up
-# 231 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_up
-# 232 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_up
-# 233 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_up
-# 234 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+# 111 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_left
+# 112 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_left
+# 113 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_left
+# 114 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	step_end
-# 235 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+# 115 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 
+# 116 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+RivalsHouse_1F_EventScript_RivalMom::
+# 117 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	lock
+# 118 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	faceplayer
+# 119 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	goto_if_set FLAG_DEFEATED_RIVAL_ROUTE103, RivalsHouse_1F_EventScript_GoHomeEverySoOften
+# 120 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	goto_if_set FLAG_SYS_POKEMON_GET, RivalsHouse_1F_EventScript_RivalIsOnRoute103
+# 121 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	goto_if_eq VAR_LITTLEROOT_RIVAL_STATE, 3, RivalsHouse_1F_EventScript_RivalTooBusy
+# 122 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	special GetRivalSonDaughterString
+# 123 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	msgbox RivalsHouse_1F_Text_LikeChildLikeFather, MSGBOX_DEFAULT
+# 124 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	release
+# 125 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	end
+# 126 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 127 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+RivalsHouse_1F_EventScript_RivalTooBusy::
+# 128 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	msgbox RivalsHouse_1F_Text_TooBusyToNoticeVisit, MSGBOX_DEFAULT
+# 129 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	release
+# 130 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	end
+# 131 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 132 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+RivalsHouse_1F_EventScript_RivalIsOnRoute103::
+# 133 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	msgbox RivalsHouse_1F_Text_WentOutToRoute103, MSGBOX_DEFAULT
+# 134 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	release
+# 135 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	end
+# 136 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 137 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+RivalsHouse_1F_EventScript_GoHomeEverySoOften::
+# 138 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	msgbox RivalsHouse_1F_Text_ShouldGoHomeEverySoOften, MSGBOX_DEFAULT
+# 139 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	release
+# 140 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	end
+# 141 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 142 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+RivalsHouse_1F_EventScript_RivalSibling::
+# 143 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	lock
+# 144 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	faceplayer
+# 145 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	special GetPlayerBigGuyGirlString
+# 146 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	msgbox RivalsHouse_1F_Text_DoYouHavePokemon, MSGBOX_DEFAULT
+# 147 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	release
+# 148 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	end
+# 149 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 150 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_EventScript_GoSeeRoom::
+# 151 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	lockall
+# 152 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	setvar VAR_0x8004, LOCALID_PLAYERS_HOUSE_1F_MOM
+# 153 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	setvar VAR_0x8005, FEMALE
+# 154 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	applymovement VAR_0x8004, Common_Movement_WalkInPlaceFasterRight
+# 155 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	waitmovement 0
+# 156 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	goto PlayersHouse_1F_EventScript_MomGoSeeRoom
+# 157 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	end
+# 158 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 159 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_EventScript_MeetRival0::
+# 160 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	lockall
+# 161 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	setvar VAR_0x8008, 0
+# 162 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	goto LittlerootTown_MaysHouse_1F_EventScript_MeetRival
+# 163 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	end
+# 164 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 165 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_EventScript_MeetRival1::
+# 166 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	lockall
+# 167 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	setvar VAR_0x8008, 1
+# 168 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	goto LittlerootTown_MaysHouse_1F_EventScript_MeetRival
+# 169 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	end
+# 170 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 171 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_EventScript_MeetRival2::
+# 172 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	lockall
+# 173 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	setvar VAR_0x8008, 2
+# 174 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	goto LittlerootTown_MaysHouse_1F_EventScript_MeetRival
+# 175 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	end
+# 176 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 177 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_EventScript_MeetRival::
+# 178 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	playse SE_EXIT
+# 179 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	delay 10
+# 180 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	addobject LOCALID_RIVALS_HOUSE_1F_RIVAL
+# 181 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	delay 30
+# 182 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	playse SE_PIN
+# 183 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	applymovement LOCALID_RIVALS_HOUSE_1F_RIVAL, Common_Movement_ExclamationMark
+# 184 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	waitmovement 0
+# 185 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	applymovement LOCALID_RIVALS_HOUSE_1F_RIVAL, Common_Movement_Delay48
+# 186 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	waitmovement 0
+# 187 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	call_if_ne VAR_0x8008, 1, LittlerootTown_MaysHouse_1F_EventScript_PlayerFaceMay
+# 188 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	playbgm MUS_ENCOUNTER_MAY, TRUE
+# 189 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	call_if_eq VAR_0x8008, 0, LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer0
+# 190 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	call_if_eq VAR_0x8008, 1, LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer1
+# 191 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	call_if_eq VAR_0x8008, 2, LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer2
+# 192 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	msgbox RivalsHouse_1F_Text_MayWhoAreYou, MSGBOX_DEFAULT
+# 193 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	closemessage
+# 194 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	call_if_eq VAR_0x8008, 0, LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs0
+# 195 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	call_if_eq VAR_0x8008, 1, LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs1
+# 196 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	call_if_eq VAR_0x8008, 2, LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs2
+# 197 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	playse SE_EXIT
+# 198 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	removeobject LOCALID_RIVALS_HOUSE_1F_RIVAL
+# 199 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MAY
+# 200 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_POKE_BALL
+# 201 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_BEDROOM
+# 202 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	delay 30
+# 203 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	setvar VAR_LITTLEROOT_RIVAL_STATE, 3
+# 204 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	setvar VAR_LITTLEROOT_TOWN_STATE, 1
+# 205 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	savebgm MUS_DUMMY
+# 206 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	fadedefaultbgm
+# 207 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	releaseall
+# 208 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	end
+# 209 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 210 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_EventScript_PlayerFaceMay::
+# 211 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+# 212 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	waitmovement 0
+# 213 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	return
+# 214 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 215 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer0::
+# 216 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	applymovement LOCALID_RIVALS_HOUSE_1F_RIVAL, LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer0
+# 217 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	waitmovement 0
+# 218 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	return
+# 219 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 220 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer1::
+# 221 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	applymovement LOCALID_RIVALS_HOUSE_1F_RIVAL, LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer1
+# 222 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	waitmovement 0
+# 223 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	return
+# 224 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 225 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_EventScript_MayApproachPlayer2::
+# 226 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	applymovement LOCALID_RIVALS_HOUSE_1F_RIVAL, LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer2
+# 227 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	waitmovement 0
+# 228 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	return
+# 229 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 230 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer0:
+# 231 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_in_place_faster_left
+# 232 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_left
+# 233 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_in_place_faster_up
+# 234 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_up
+# 235 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_up
 # 236 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer1:
+	walk_up
 # 237 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	walk_up
 # 238 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_up
+	step_end
 # 239 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_up
+
 # 240 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	step_end
+LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer1:
 # 241 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
+	walk_up
 # 242 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer2:
+	walk_up
 # 243 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_in_place_faster_right
+	walk_up
 # 244 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_right
+	step_end
 # 245 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_in_place_faster_up
+
 # 246 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_up
+LittlerootTown_MaysHouse_1F_Movement_MayApproachPlayer2:
 # 247 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_up
+	walk_in_place_faster_right
 # 248 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_up
+	walk_right
 # 249 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_up
+	walk_in_place_faster_up
 # 250 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	step_end
+	walk_up
 # 251 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
+	walk_up
 # 252 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs0::
+	walk_up
 # 253 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	applymovement LOCALID_PLAYER, LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit0
+	walk_up
 # 254 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	applymovement LOCALID_RIVALS_HOUSE_1F_RIVAL, LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs0
-# 255 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	waitmovement 0
-# 256 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	return
-# 257 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 258 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs1::
-# 259 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	applymovement LOCALID_PLAYER, LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit1
-# 260 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	applymovement LOCALID_RIVALS_HOUSE_1F_RIVAL, LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs1
-# 261 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	waitmovement 0
-# 262 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	return
-# 263 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 264 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs2::
-# 265 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	applymovement LOCALID_PLAYER, LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit2
-# 266 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	applymovement LOCALID_RIVALS_HOUSE_1F_RIVAL, LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs2
-# 267 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	waitmovement 0
-# 268 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	return
-# 269 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 270 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit0:
-# 271 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	delay_16
-# 272 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	delay_8
-# 273 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_in_place_faster_right
-# 274 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	step_end
-# 275 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+# 255 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 
+# 256 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs0::
+# 257 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	applymovement LOCALID_PLAYER, LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit0
+# 258 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	applymovement LOCALID_RIVALS_HOUSE_1F_RIVAL, LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs0
+# 259 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	waitmovement 0
+# 260 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	return
+# 261 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 262 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs1::
+# 263 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	applymovement LOCALID_PLAYER, LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit1
+# 264 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	applymovement LOCALID_RIVALS_HOUSE_1F_RIVAL, LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs1
+# 265 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	waitmovement 0
+# 266 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	return
+# 267 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 268 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_EventScript_MayGoUpstairs2::
+# 269 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	applymovement LOCALID_PLAYER, LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit2
+# 270 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	applymovement LOCALID_RIVALS_HOUSE_1F_RIVAL, LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs2
+# 271 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	waitmovement 0
+# 272 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	return
+# 273 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 274 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit0:
+# 275 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	delay_16
 # 276 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit1:
-# 277 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	delay_16
-# 278 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	delay_8
-# 279 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+# 277 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	walk_in_place_faster_right
+# 278 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	step_end
+# 279 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
 # 280 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	delay_16
+LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit1:
 # 281 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	delay_16
 # 282 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_in_place_faster_up
-# 283 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	step_end
-# 284 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 285 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit2:
-# 286 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	delay_16
-# 287 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	delay_8
+# 283 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_in_place_faster_right
+# 284 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	delay_16
+# 285 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	delay_16
+# 286 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_in_place_faster_up
+# 287 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	step_end
 # 288 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_in_place_faster_left
+
 # 289 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	step_end
+LittlerootTown_MaysHouse_1F_Movement_PlayerWatchMayExit2:
 # 290 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
+	delay_16
 # 291 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs0:
+	delay_8
 # 292 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_in_place_faster_right
-# 293 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_right
-# 294 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_in_place_faster_up
-# 295 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_up
-# 296 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_up
-# 297 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	step_end
-# 298 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 299 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs1:
-# 300 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_in_place_faster_right
-# 301 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_right
-# 302 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_in_place_faster_up
-# 303 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_up
-# 304 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_up
-# 305 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	walk_in_place_faster_left
-# 306 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_left
-# 307 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+# 293 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	step_end
+# 294 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 295 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs0:
+# 296 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_in_place_faster_right
+# 297 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_right
+# 298 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	walk_in_place_faster_up
+# 299 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_up
+# 300 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_up
+# 301 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	step_end
+# 302 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 303 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs1:
+# 304 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_in_place_faster_right
+# 305 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_right
+# 306 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_in_place_faster_up
+# 307 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_up
 # 308 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	walk_up
 # 309 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	step_end
-# 310 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
-# 311 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs2:
-# 312 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	walk_in_place_faster_left
-# 313 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+# 310 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	walk_left
-# 314 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+# 311 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	walk_in_place_faster_up
-# 315 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+# 312 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	walk_up
-# 316 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	walk_up
-# 317 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+# 313 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	step_end
+# 314 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 315 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs2:
+# 316 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_in_place_faster_left
+# 317 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	walk_left
 # 318 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
+	walk_in_place_faster_up
 # 319 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-RivalsHouse_1F_Text_OhYoureTheNewNeighbor:
+	walk_up
 # 320 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "Oh, you're the new neighbor?\p"
+	walk_up
 # 321 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string ". . . . . .\n"
+	step_end
 # 322 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string ". . . . . .\p"
-# 323 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "Well just don't break anything!$"
-# 324 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 
+# 323 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+RivalsHouse_1F_Text_OhYoureTheNewNeighbor:
+# 324 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	.string "Oh, you're the new neighbor?\p"
 # 325 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-RivalsHouse_1F_Text_LikeChildLikeFather:
+	.string "… … … … … …\n"
 # 326 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "Like child, like father.\p"
+	.string "… … … … … …\p"
 # 327 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "My husband is as wild about POKéMON\n"
+	.string "The professor isn't here right now.\p"
 # 328 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "as our child.\p"
+	.string "You might try looking in the lab,\n"
 # 329 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "If he's not at his LAB, he's likely\n"
+	.string "or the woods North of town.\p"
 # 330 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "scrabbling about in grassy places.$"
+	.string "But it's nice to meet you!$"
 # 331 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 
 # 332 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-RivalsHouse_1F_Text_TooBusyToNoticeVisit:
+RivalsHouse_1F_Text_LikeChildLikeFather:
 # 333 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "That {RIVAL}!\p"
+	.string "Like child, like father.\p"
 # 334 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "I guess our child is too busy with\n"
+	.string "My husband is as wild about POKéMON\n"
 # 335 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "POKéMON to notice that you came\l"
+	.string "as our child.\p"
 # 336 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "to visit, {PLAYER}{KUN}.$"
+	.string "If he's not at his LAB, he's likely\n"
 # 337 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
+	.string "scrabbling about in grassy places.$"
 # 338 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-RivalsHouse_1F_Text_WentOutToRoute103:
+
 # 339 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "Oh, {RIVAL} went out to ROUTE 103\n"
+RivalsHouse_1F_Text_TooBusyToNoticeVisit:
 # 340 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "just a little while ago.\p"
+	.string "That {RIVAL}!\p"
 # 341 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "Like father, like child.\n"
+	.string "I guess our child is too busy with\n"
 # 342 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "{RIVAL} can't stay quietly at home.$"
+	.string "POKéMON to notice that you came\l"
 # 343 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
+	.string "to visit, {PLAYER}{KUN}.$"
 # 344 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-RivalsHouse_1F_Text_ShouldGoHomeEverySoOften:
+
 # 345 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "I think it's wonderful for people to\n"
+RivalsHouse_1F_Text_WentOutToRoute103:
 # 346 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "travel with POKéMON.\p"
+	.string "Our kid {RIVAL} went out to ROUTE 103\n"
 # 347 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "But you should go home every so often\n"
+	.string "just a little while ago.\p"
 # 348 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "to let your mother know you're okay.\p"
+	.string "Like father, like child.\n"
 # 349 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "She might not say it, but I'm sure she\n"
+	.string "{RIVAL} can't stay quietly at home.$"
 # 350 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "worries about you, {PLAYER}{KUN}.$"
+
 # 351 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
+RivalsHouse_1F_Text_ShouldGoHomeEverySoOften:
 # 352 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-RivalsHouse_1F_Text_MayWhoAreYou:
+	.string "I think it's wonderful for people to\n"
 # 353 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "Huh?\n"
+	.string "travel with POKéMON.\p"
 # 354 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "Who… Who are you?\p"
+	.string "But you should go home every so often\n"
 # 355 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "Get out of my room!$"
+	.string "to let your mother know you're okay.\p"
 # 356 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-
+	.string "She might not say it, but I'm sure she\n"
 # 357 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-RivalsHouse_1F_Text_BrendanWhoAreYou:
+	.string "worries about you, {PLAYER}{KUN}.$"
 # 358 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "Hey!\n"
-# 359 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "This is my room!\p"
-# 360 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "You should leave.$"
-# 361 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 
+# 359 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+RivalsHouse_1F_Text_MayWhoAreYou:
+# 360 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	.string "Huh?\n"
+# 361 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	.string "Who… Who are you?\p"
 # 362 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-RivalsHouse_1F_Text_DoYouHavePokemon:
+	.string "Get out of my room!$"
 # 363 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "Hi, neighbor!\p"
+
 # 364 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
-	.string "Do you have your\n"
+RivalsHouse_1F_Text_BrendanWhoAreYou:
 # 365 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	.string "Hey!\n"
+# 366 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	.string "This is my room!\p"
+# 367 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	.string "You should leave.$"
+# 368 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+
+# 369 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+RivalsHouse_1F_Text_DoYouHavePokemon:
+# 370 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	.string "Hi, neighbor!\p"
+# 371 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
+	.string "Do you have your\n"
+# 372 "data//maps/LittlerootTown_MaysHouse_1F/scripts.pory"
 	.string "own POKéMON?$"

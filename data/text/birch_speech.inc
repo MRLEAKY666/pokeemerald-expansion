@@ -1,35 +1,29 @@
 gText_Birch_Welcome::
-	.string ". . .\p"
-	.string "$"
+	.string "… … …$"
 
 gText_Birch_Pokemon::
-	.string "This is a “POKéMON.”\p"
-	.string "\n"
-	.string "$"
+	.string "This is a “POKéMON.”$"
 
 gText_Birch_MainSpeech::
-	.string ". . .\n"
-	.string ". . .\p"
-	.string "$"
+	.string "… … …\n"
+	.string "… … …$"
 
 gText_Birch_AndYouAre::
-	.string "Who are you?$"
+	.string "Well, who are you…$"
 
 gText_Birch_BoyOrGirl::
 	.string "What do you look like?$"
 
 gText_Birch_WhatsYourName::
-	.string "I see . . .\n"
+	.string "I see… … …\n"
 	.string "And what's your name?$"
 
 gText_Birch_SoItsPlayer::
 	.string "So it's {PLAYER}{KUN}?$"
 
 gText_Birch_YourePlayer::
-	.string "Ah, okay . . .\p"
-	.string "$"
+	.string "Ah, okay… … …$"
 
 gText_Birch_AreYouReady::
-	.string ". . .\n"
-	.string ". . .\p"
-	.string "$"
+	.string "… … …\n"
+	.string "… … …$"

@@ -901,9 +901,9 @@ LittlerootTown_EventScript_GiveRunningShoes::
 
 LittlerootTown_Text_OurNewHomeLetsGoInside:
 	.string "MOM: We're here.\p"
-	.string "It must be dangerous riding with our\n"
-	.string "things in the back of the moving truck.\p"
-	.string "Well, this is our new house\n"
+	.string "It must have been dangerous riding\n"
+	.string "in the back of the moving truck!\p"
+	.string "Anyway, this is our new house\n"
 	.string "in LITTLEROOT TOWN.\p"
 	.string "Let's go inside.$"
 
@@ -921,9 +921,9 @@ LittlerootTown_Text_SwitchShoesWithRunningShoes:
 	.string "RUNNING SHOES.$"
 
 LittlerootTown_Text_ComeHomeIfAnythingHappens:
-	.string ". . . . . .\n"
-	.string ". . . . . .\p"
-	.string "Stay out of the papers . . .\p"
+	.string "… … … … … … …\n"
+	.string "… … … … … … …\p"
+	.string "Stay out of the papers…\l"
 	.string "And don't get caught!$"
 
 LittlerootTown_Text_CanUsePCToStoreItems:
@@ -939,16 +939,18 @@ LittlerootTown_Text_BirchSpendsDaysInLab:
 	.string "at home?$"
 
 LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut:
-	.string "Um, um, um!\p"
-	.string "PROF. BIRCH said he's working on\n"
-	.string "something, so don't bother him!$"
+	.string "Um, um, um!\l"
+	.string "I wouldn't go up there!\p"
+	.string "There's scary POKéMON in the woods!$"
 
 LittlerootTown_Text_DangerousIfYouDontHavePokemon:
-	.string "That's what he told me\n"
-	.string "at least . . .$"
+	.string "That's what PROF. BIRCH told me\n"
+	.string "at least… … …$"
 
 LittlerootTown_Text_CanYouGoSeeWhatsHappening:
-	.string "The Professor needs help!$"
+	.string "Someone is calling for help!\p"
+	.string "You have a POKéMON!\l"
+	.string "Are you going to try and save them?$"
 
 LittlerootTown_Text_YouSavedBirch:
 	.string "You saved PROF. BIRCH!\n"

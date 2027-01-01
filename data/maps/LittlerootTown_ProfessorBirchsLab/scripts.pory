@@ -119,24 +119,28 @@ LittlerootTown_ProfessorBirchsLab_EventScript_NicknameStarter::
 	goto LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival
 	end
 
-LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival
-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival
-	end
+`
 
-LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou, MSGBOX_DEFAULT
-	clearflag FLAG_HIDE_ROUTE_101_BOY
-	setvar VAR_BIRCH_LAB_STATE, 3
+script LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival{
+	msgbox(format("Yes, you seem like you can handle yourself in the field…\pCould I ask you to track down that troublesome kid of mine?"), MSGBOX_YESNO)
+	goto_if_eq(VAR_RESULT, YES, LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival)
+	goto_if_eq(VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival)
+}
+
+script LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival{
+	msgbox(format("Great!\pGo find {RIVAL} and come back here.\pI've got some strong words for that little ruffian…"), MSGBOX_DEFAULT)
+	clearflag(FLAG_HIDE_ROUTE_101_BOY)
+	setvar(VAR_BIRCH_LAB_STATE, 3)
 	releaseall
-	end
+}
 
-LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival
-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival
-	end
+script LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival{
+	msgbox(LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay, MSGBOX_YESNO)
+	goto_if_eq(VAR_RESULT, YES, LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival)
+	goto_if_eq(VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival)
+}
+
+raw`
 
 LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent::
 	lockall
